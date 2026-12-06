@@ -1,0 +1,38 @@
+{
+  "waves": [
+    {
+      "entries": [
+        {
+          "entity": "magitech:manaphor",
+          "count_per_player": 2,
+          "max_count_per_player": 3,
+          "mode": "interval"
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "entity": "magitech:manaphor",
+          "count_per_player": 2,
+          "max_count_per_player": 3,
+          "mode": "interval"
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "entity": "magitech:weaver",
+          "count_per_player": 1,
+          "mode": "burst"
+        },
+        {
+          "entity": "magitech:manaphor",
+          "count_per_player": 2,
+          "mode": "burst"
+        }
+      ]
+    }
+  ]
+}
