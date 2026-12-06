@@ -17,6 +17,10 @@ import java.util.Optional;
 
 public class CombatHelper {
 
+    public static boolean isAttackTarget(Entity entity) {
+        return entity.isAttackable() && entity.isPickable();
+    }
+
     public static void applyDamage(@Nullable LivingEntity caster, Entity target, DamageSource source, float effectiveDamage) {
         if (target.level().isClientSide) return;
         if (!target.isInvulnerableTo(source) && target instanceof LivingEntity living) {
@@ -399,10 +403,13 @@ public class CombatHelper {
     }
 
     public static @Nullable EntityHitResult getCylinderHit(Entity player, double maxReachLength, Vec3 start, double radius, EntityHitResult entityHit, Level world, Vec3 maxReachPos) {
+        if (entityHit != null && !isAttackTarget(entityHit.getEntity())) {
+            entityHit = null;
+        }
         if (entityHit == null) {
 
             for (Entity entity : world.getEntities(player, new AABB(start, maxReachPos).inflate(radius))) {
-                if (entity.isAttackable()) {
+                if (isAttackTarget(entity)) {
                     Vec3 closestPoint = getClosestPointOnLine(entity.position().add(0, entity.getBbHeight() * 0.5, 0), start, maxReachPos);
                     double scaledRadius = radius + 1;
                     Vec3 scaledDistance = closestPoint.subtract(entity.position().add(0, entity.getBbHeight() * 0.5, 0)).multiply(1 / entity.getBbWidth(), 1 / entity.getBbHeight(), 1 / entity.getBbWidth());
@@ -423,7 +430,7 @@ public class CombatHelper {
         AABB searchBox = new AABB(startLoc, endLoc).inflate(1.0); // 線分を含む範囲を検索
 
         List<Entity> entities = level.getEntities(player, searchBox, entity ->
-                entity.isAttackable() && entity.getBoundingBox().clip(startLoc, endLoc).isPresent()
+                isAttackTarget(entity) && entity.getBoundingBox().clip(startLoc, endLoc).isPresent()
         );
 
         EntityHitResult closestHit = null;

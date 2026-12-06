@@ -574,11 +574,14 @@ public abstract class SynthesisedToolItem extends Item implements LeftClickOverr
         Vec3 center = CombatHelper.getAttackTargetPosition(user, user.entityInteractionRange(), 1, 0.0);
         List<Entity> attackList = new ArrayList<>(CombatHelper.getEntitiesInBox(level, user, center, new Vec3(swp, swp / 2.0F, swp)).stream()
                 .filter(entity -> level.clip(new ClipContext(CombatHelper.getBodyPos(entity), CombatHelper.getBodyPos(user), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user)).getType() != HitResult.Type.BLOCK).toList());
-        attackList.removeIf(e -> !(e instanceof LivingEntity livingEntity) || e == user || !user.canAttack(livingEntity) || e.isInvulnerable());
+        attackList.removeIf(e -> e == user
+                || !CombatHelper.isAttackTarget(e)
+                || (e instanceof LivingEntity livingEntity && !user.canAttack(livingEntity))
+                || e.isInvulnerable());
 
         float cooldown = ((AdjustableAttackStrengthEntity) user).getLastAttackedTicks();
         for (Entity target : attackList) {
-            if (target.isAttackable()) {
+            if (CombatHelper.isAttackTarget(target)) {
                 ((AdjustableAttackStrengthEntity) user).setLastAttackedTicks((int) cooldown);
                 applyElementDamage(user, target, stack);
                 user.attack(target);

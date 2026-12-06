@@ -34,15 +34,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
         handModeledBlockWithItem(BlockInit.INFUSER.get());
         horizontalHandModeledBlockWithItem(BlockInit.ZARDIUS_CRUCIBLE.get());
         handModeledBlockWithItem(BlockInit.PEDESTAL_PYLON.get());
-        directionalHandModeledBlockWithItem(BlockInit.MANA_NODE.get());
+        directionalHandModeledBlockWithItem(BlockInit.MANA_NODE.get(), models().withExistingParent(
+                "mana_node_with_crystal_particle", blockTexture(BlockInit.MANA_NODE.get()))
+                .texture("particle", Magitech.id("block/fluorite_crystal_cluster")));
         directionalHandModeledBlockWithItem(BlockInit.MANA_RELAY.get());
         axisHandModeledBlockWithInventoryModelItem(BlockInit.MANA_VESSEL.get());
-        directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_STRANDER.get());
-        directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_RECEIVER.get());
-        directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_COLLECTOR.get());
+        directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_STRANDER.get(), "1", Magitech.id("block/machine/fluxium/mana_strander_side_powered"));
+        directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_RECEIVER.get(), "1", Magitech.id("block/machine/fluxium/mana_strander_side_powered"));
+        directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_COLLECTOR.get(), "0", Magitech.id("block/machine/fluxium/mana_collector_side_powered"));
         directionalPoweredHandModeledBlockWithItem(BlockInit.ENTANGLER.get());
         directionalPoweredHandModeledBlockWithItem(BlockInit.DETANGLER.get());
-        directionalPoweredHandModeledBlockWithItem(BlockInit.ITEM_COLLECTOR.get());
+        directionalPoweredHandModeledBlockWithItem(BlockInit.ITEM_COLLECTOR.get(), "1", Magitech.id("block/machine/fluxium/item_collector_side_powered"));
         handModeledBlockWithInventoryModelItem(BlockInit.CRUSHER.get());
         handModeledBlockWithInventoryModelItem(BlockInit.COMPRESSOR.get());
         handModeledBlockWithItem(BlockInit.MANA_JUNCTION.get());
@@ -51,7 +53,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         directionalHandModeledBlockWithItem(BlockInit.ENHANCED_MANA_NODE.get());
         directionalHandModeledBlockWithItem(BlockInit.ENHANCED_MANA_RELAY.get());
         axisHandModeledBlockWithInventoryModelItem(BlockInit.ENHANCED_MANA_VESSEL.get());
-        directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_PUMP.get());
+        directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_PUMP.get(), "1", Magitech.id("block/machine/fluxium/mana_pump_side_powered"));
         axisBlockWithItem(BlockInit.CREATIVE_MANA_SOURCE.get(), "creative_mana_source", "creative_connector");
         axisBlockWithItem(BlockInit.CREATIVE_MANA_SINK.get(), "creative_mana_sink", "creative_connector");
         blockWithItem(BlockInit.FLUORITE_ORE.get());
@@ -203,9 +205,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
         blockItem(block);
     }
 
+    private void directionalHandModeledBlockWithItem(Block block, ModelFile model) {
+        directionalBlock(block, model);
+        blockItem(block);
+    }
+
     private void directionalPoweredHandModeledBlockWithItem(Block block) {
         ModelFile.ExistingModelFile defaultModel = this.models().getExistingFile(blockTexture(block));
         ModelFile.ExistingModelFile poweredModel = this.models().getExistingFile(blockTexture(block).withSuffix("_powered"));
+        directionalPoweredHandModeledBlockWithItem(block, defaultModel, poweredModel);
+    }
+
+    private void directionalPoweredHandModeledBlockWithItem(Block block, String poweredTextureKey, ResourceLocation poweredTexture) {
+        ModelFile.ExistingModelFile defaultModel = this.models().getExistingFile(blockTexture(block));
+        ModelFile poweredModel = models().withExistingParent(getName(block) + "_powered", blockTexture(block))
+                .texture(poweredTextureKey, poweredTexture)
+                .texture("particle", poweredTexture);
+        directionalPoweredHandModeledBlockWithItem(block, defaultModel, poweredModel);
+    }
+
+    private void directionalPoweredHandModeledBlockWithItem(Block block, ModelFile defaultModel, ModelFile poweredModel) {
         getVariantBuilder(block).forAllStates(state -> {
             Direction direction = state.getValue(BlockStateProperties.FACING);
             boolean powered = state.getValue(BlockStateProperties.POWERED);

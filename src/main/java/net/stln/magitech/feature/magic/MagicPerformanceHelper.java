@@ -145,7 +145,7 @@ public class MagicPerformanceHelper {
 
     public static void applyRawMagicDamage(@Nullable LivingEntity caster, @Nullable ItemStack wand, Entity target, DamageSource source, float effectiveDamage) {
 
-        if (target != null && target.isAttackable()) {
+        if (target != null && CombatHelper.isAttackTarget(target)) {
 
             if (target.invulnerableTime < 10) {
                 CombatHelper.applyDamage(caster, target, source, effectiveDamage);
