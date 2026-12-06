@@ -11,6 +11,7 @@ import net.stln.magitech.effect.visual.preset.PointVFX;
 import net.stln.magitech.effect.visual.spawner.ElementParticles;
 import net.stln.magitech.effect.visual.spawner.SquareParticles;
 import net.stln.magitech.effect.visual.trail.TrailData;
+import net.stln.magitech.effect.visual.preset.TrailVFX;
 import net.stln.magitech.effect.visual.trail.TrailRenderer;
 import net.stln.magitech.feature.element.Element;
 import net.stln.magitech.feature.magic.MagicPerformanceHelper;
@@ -60,8 +61,8 @@ public class Syllaeze extends Spell {
         trail.addTrailPoint(current);
         longTrail.addTrailPoint(current);
         Function<VFXBuilders.WorldVFXBuilder, VFXBuilders.WorldVFXBuilder> builderFunc = TrailRenderHelper.defaultBuilderFunc();
-        TrailData trailData = new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), 2.0F, 0.9F);
-        TrailData longTrailData = new TrailData(level, builderFunc, longTrail, element.getSecondary(), element.getDark(), 1.0F, 0.5F);
+        TrailData trailData = new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), 2.0F, TrailVFX.PRIMARY_TRAIL_ALPHA);
+        TrailData longTrailData = new TrailData(level, builderFunc, longTrail, element.getSecondary(), element.getDark(), 1.0F, TrailVFX.LONG_TRAIL_ALPHA);
 
         TrailRenderer.updateTrail(caster, trailData, new TrailPoint(old), TrailRenderer.TRAIL);
         TrailRenderer.updateTrail(caster, longTrailData, new TrailPoint(old), TrailRenderer.LONG_TRAIL);

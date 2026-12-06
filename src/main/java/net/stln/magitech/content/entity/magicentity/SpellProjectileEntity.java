@@ -29,6 +29,7 @@ import net.stln.magitech.content.item.tool.toolitem.SynthesisedToolItem;
 import net.stln.magitech.effect.sound.SoundHelper;
 import net.stln.magitech.effect.visual.TrailRenderHelper;
 import net.stln.magitech.effect.visual.trail.TrailData;
+import net.stln.magitech.effect.visual.preset.TrailVFX;
 import net.stln.magitech.effect.visual.trail.TrailRenderer;
 import net.stln.magitech.feature.element.Element;
 import net.stln.magitech.feature.magic.MagicPerformanceHelper;
@@ -116,8 +117,8 @@ public abstract class SpellProjectileEntity extends AbstractSpellProjectileEntit
         Function<VFXBuilders.WorldVFXBuilder, VFXBuilders.WorldVFXBuilder> builderFunc = TrailRenderHelper.defaultBuilderFunc();
         TrailPointBuilder trail = TrailPointBuilder.create(TRAIL_LENGTH);
         TrailPointBuilder longTrail = TrailPointBuilder.create(LONG_TRAIL_LENGTH);
-        TrailData trailData = new TrailData(level(), builderFunc, trail, element.getPrimary(), element.getSecondary(), this.getBbHeight() + 0.1F, 0.9F);
-        TrailData longTrailData = new TrailData(level(), builderFunc, longTrail, element.getSecondary(), element.getDark(), this.getBbHeight() / 2, 0.5F);
+        TrailData trailData = new TrailData(level(), builderFunc, trail, element.getPrimary(), element.getSecondary(), this.getBbHeight() + 0.1F, TrailVFX.PRIMARY_TRAIL_ALPHA);
+        TrailData longTrailData = new TrailData(level(), builderFunc, longTrail, element.getSecondary(), element.getDark(), this.getBbHeight() / 2, TrailVFX.LONG_TRAIL_ALPHA);
         Vec3 center = this.getCenter();
         TrailRenderer.updateTrail(this, trailData, new TrailPoint(center), TrailRenderer.TRAIL);
         TrailRenderer.updateTrail(this, longTrailData, new TrailPoint(center), TrailRenderer.LONG_TRAIL);

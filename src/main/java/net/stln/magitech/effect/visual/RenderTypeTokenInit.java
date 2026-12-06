@@ -15,6 +15,7 @@ import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeProvider;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
 import team.lodestar.lodestone.systems.rendering.rendeertype.ShaderUniformHandler;
 import team.lodestar.lodestone.systems.rendering.shader.ShaderHolder;
+import net.stln.magitech.core.api.vfx.PortalSurfaceRenderTypes;
 
 import java.util.UUID;
 
@@ -186,5 +187,6 @@ public class RenderTypeTokenInit {
     public static void registerShaders(RegisterShadersEvent event) {
         WORLD_DISTORTED_SHADER.register(event);
         DISTORTED_ICON_SHADER.register(event);
+        PortalSurfaceRenderTypes.registerShaders(event);
     }
 }

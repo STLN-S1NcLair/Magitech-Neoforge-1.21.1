@@ -33,6 +33,11 @@ import java.util.function.Function;
 @OnlyIn(Dist.CLIENT)
 public class TrailVFX {
 
+    public static final float TRAIL_ALPHA_MULTIPLIER = 0.5F;
+    public static final float PRIMARY_TRAIL_ALPHA = 0.9F * TRAIL_ALPHA_MULTIPLIER;
+    public static final float LONG_TRAIL_ALPHA = 0.5F * TRAIL_ALPHA_MULTIPLIER;
+    public static final float MANAPHOR_LONG_TRAIL_ALPHA = 0.55F * TRAIL_ALPHA_MULTIPLIER;
+    public static final float ZAP_LAYER_ALPHA = 1.0F * TRAIL_ALPHA_MULTIPLIER;
     final static float FACTOR = 1.4F;
 
     public static void directionalTrail(Level level, Vec3 start, Vec3 end, float scale, int trailLength, Element element) {
@@ -51,8 +56,8 @@ public class TrailVFX {
         }
         addTrailPoint(level, end, 0.0F, trailLength, trail);
 
-        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale * 0.5F, 0.9F));
-        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale, 0.5F));
+        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale * 0.5F, PRIMARY_TRAIL_ALPHA));
+        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale, LONG_TRAIL_ALPHA));
     }
 
     public static void arcTrail(Level level, Vec3 center, Vec2 normal, float startDeg, float endDeg, float slopeDeg, float scale, float radius, float resolution, int trailLength, Element element) {
@@ -94,8 +99,8 @@ public class TrailVFX {
             }
         }
 
-        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale * 0.5F, 0.9F));
-        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale, 0.5F));
+        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale * 0.5F, PRIMARY_TRAIL_ALPHA));
+        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale, LONG_TRAIL_ALPHA));
     }
 
     // complexity: 1mあたりの端点の数, randomness: 端点の散らばり
@@ -161,9 +166,9 @@ public class TrailVFX {
 
     private static void addZap(Level level, float scale, Element element, Function<VFXBuilders.WorldVFXBuilder, VFXBuilders.WorldVFXBuilder> builderFunc, TrailPointBuilder trail) {
         if (!level.isClientSide) return;
-        TrailRenderer.add(new TrailData(level, builderFunc, trail, ColorHelper.Argb.dilute(element.getPrimary()), element.getPrimary(), scale * 0.5F, 1.0F));
-        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale, 1.0F));
-        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getSecondary(), element.getDark(), scale * 2, 1.0F));
+        TrailRenderer.add(new TrailData(level, builderFunc, trail, ColorHelper.Argb.dilute(element.getPrimary()), element.getPrimary(), scale * 0.5F, ZAP_LAYER_ALPHA));
+        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getPrimary(), element.getSecondary(), scale, ZAP_LAYER_ALPHA));
+        TrailRenderer.add(new TrailData(level, builderFunc, trail, element.getSecondary(), element.getDark(), scale * 2, ZAP_LAYER_ALPHA));
     }
 
     // delta: start - end間のlerp位置

@@ -76,7 +76,6 @@ public class KeyMappingEvent {
             GLFW.GLFW_KEY_COMMA,
             "key.categories.magitech.category"
     ));
-
     @SubscribeEvent
     public static void registerBindings(RegisterKeyMappingsEvent event) {
         event.register(RADIAL_SPELL_MENU.get());

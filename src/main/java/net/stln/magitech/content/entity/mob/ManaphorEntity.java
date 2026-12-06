@@ -27,6 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.stln.magitech.content.entity.magicentity.mana_bolt.ManaBoltEntity;
 import net.stln.magitech.effect.visual.TrailRenderHelper;
 import net.stln.magitech.effect.visual.trail.TrailData;
+import net.stln.magitech.effect.visual.preset.TrailVFX;
 import net.stln.magitech.effect.visual.trail.TrailRenderer;
 import net.stln.magitech.feature.element.Element;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -132,8 +133,8 @@ public class ManaphorEntity extends Monster implements GeoEntity, RangedAttackMo
         Function<VFXBuilders.WorldVFXBuilder, VFXBuilders.WorldVFXBuilder> builderFunc = TrailRenderHelper.defaultBuilderFunc();
         TrailPointBuilder trail = TrailPointBuilder.create(TRAIL_LENGTH);
         TrailPointBuilder longTrail = TrailPointBuilder.create(LONG_TRAIL_LENGTH);
-        TrailData trailData = new TrailData(this.level(), builderFunc, trail, element.getPrimary(), element.getSecondary(), 0.55F, 0.9F);
-        TrailData longTrailData = new TrailData(this.level(), builderFunc, longTrail, element.getSecondary(), element.getDark(), 0.3F, 0.55F);
+        TrailData trailData = new TrailData(this.level(), builderFunc, trail, element.getPrimary(), element.getSecondary(), 0.55F, TrailVFX.PRIMARY_TRAIL_ALPHA);
+        TrailData longTrailData = new TrailData(this.level(), builderFunc, longTrail, element.getSecondary(), element.getDark(), 0.3F, TrailVFX.MANAPHOR_LONG_TRAIL_ALPHA);
         Vec3 center = this.position().add(0, this.getBbHeight() * 0.5, 0);
         TrailRenderer.updateTrail(this, trailData, new TrailPoint(center), TrailRenderer.TRAIL);
         TrailRenderer.updateTrail(this, longTrailData, new TrailPoint(center), TrailRenderer.LONG_TRAIL);

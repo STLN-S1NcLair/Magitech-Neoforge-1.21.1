@@ -19,6 +19,7 @@ import net.stln.magitech.effect.visual.preset.LineVFX;
 import net.stln.magitech.effect.visual.preset.PointVFX;
 import net.stln.magitech.effect.visual.spawner.SquareParticles;
 import net.stln.magitech.effect.visual.trail.TrailData;
+import net.stln.magitech.effect.visual.preset.TrailVFX;
 import net.stln.magitech.effect.visual.trail.TrailRenderer;
 import net.stln.magitech.feature.element.Element;
 import net.stln.magitech.feature.magic.spell.ISpell;
@@ -88,8 +89,8 @@ public class ManaParcelEntity extends SpellProjectileEntity {
         Function<VFXBuilders.WorldVFXBuilder, VFXBuilders.WorldVFXBuilder> builderFunc = TrailRenderHelper.defaultBuilderFunc();
         TrailPointBuilder trail = TrailPointBuilder.create(TRAIL_LENGTH);
         TrailPointBuilder longTrail = TrailPointBuilder.create(LONG_TRAIL_LENGTH);
-        TrailData trailData = new TrailData(level(), builderFunc, trail, element.getPrimary(), element.getSecondary(), this.getBbHeight() * 2 + 0.1F, 0.9F);
-        TrailData longTrailData = new TrailData(level(), builderFunc, longTrail, element.getSecondary(), element.getDark(), this.getBbHeight(), 0.5F);
+        TrailData trailData = new TrailData(level(), builderFunc, trail, element.getPrimary(), element.getSecondary(), this.getBbHeight() * 2 + 0.1F, TrailVFX.PRIMARY_TRAIL_ALPHA);
+        TrailData longTrailData = new TrailData(level(), builderFunc, longTrail, element.getSecondary(), element.getDark(), this.getBbHeight(), TrailVFX.LONG_TRAIL_ALPHA);
         Vec3 center = this.getCenter();
         TrailRenderer.updateTrail(this, trailData, new TrailPoint(center), TrailRenderer.TRAIL);
         TrailRenderer.updateTrail(this, longTrailData, new TrailPoint(center), TrailRenderer.LONG_TRAIL);

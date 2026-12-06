@@ -11,7 +11,6 @@ import java.util.function.Function;
 
 public record TrailData(Level level, Function<VFXBuilders.WorldVFXBuilder, VFXBuilders.WorldVFXBuilder> builderFunc,
                         TrailPointBuilder trail, Color primary, Color secondary, float scale, float alpha) {
-
     public void addTrailPoint(Vec3 point) {
         trail.addTrailPoint(point);
     }
