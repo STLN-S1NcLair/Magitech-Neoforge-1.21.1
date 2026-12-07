@@ -2,11 +2,15 @@ package net.stln.magitech.effect.visual;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.stln.magitech.Magitech;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.stln.magitech.core.api.vfx.PortalSurfaceRenderTypes;
+import net.stln.magitech.core.api.vfx.shader.ClientShaderProgram;
+import net.stln.magitech.core.api.vfx.shader.ShaderRenderTypeRequest;
+import net.stln.magitech.core.api.vfx.shader.ShaderUniformSet;
+import net.stln.magitech.internal.render.shader.LodestoneClientShaderProgram;
+import net.stln.magitech.internal.render.shader.LodestoneShaderRenderTypeFactory;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.LodestoneRenderType;
 import team.lodestar.lodestone.systems.rendering.StateShards;
@@ -14,8 +18,6 @@ import team.lodestar.lodestone.systems.rendering.rendeertype.ComplexRenderTypeTo
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeProvider;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
 import team.lodestar.lodestone.systems.rendering.rendeertype.ShaderUniformHandler;
-import team.lodestar.lodestone.systems.rendering.shader.ShaderHolder;
-import net.stln.magitech.core.api.vfx.PortalSurfaceRenderTypes;
 
 import java.util.UUID;
 
@@ -41,12 +43,12 @@ public class RenderTypeTokenInit {
      */
     public static final RenderTypeToken FIELD_BOUNDARY = RenderTypeToken.createToken(Magitech.id("textures/vfx/field_effect.png"));
 
-    private static final ShaderHolder WORLD_DISTORTED_SHADER = new ShaderHolder(
+    private static final ClientShaderProgram WORLD_DISTORTED_SHADER = new LodestoneClientShaderProgram(
             Magitech.id("world_distorted"),
             DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP
     );
 
-    private static final ShaderHolder DISTORTED_ICON_SHADER = new ShaderHolder(
+    private static final ClientShaderProgram DISTORTED_ICON_SHADER = new LodestoneClientShaderProgram(
             Magitech.id("distorted_icon"),
             DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP
     );
@@ -134,32 +136,31 @@ public class RenderTypeTokenInit {
     private static LodestoneRenderType createDistortedRenderType(
             String name,
             RenderTypeToken token,
-            ShaderHolder shaderHolder
+            ClientShaderProgram shaderProgram
     ) {
-        ShaderUniformHandler uniformHandler = token instanceof ComplexRenderTypeToken complex
-                ? complex.getUniformHandler()
-                : null;
-        RenderStateShard.ShaderStateShard shaderState = new RenderStateShard.ShaderStateShard(() -> {
-            ShaderInstance shader = shaderHolder.getShaderInstance();
-            if (shader != null && uniformHandler != null) {
-                uniformHandler.updateShaderData(shader);
+        ShaderUniformSet.Builder uniforms = ShaderUniformSet.builder()
+                .texture(token.getTexture(), false, false);
+        if (token instanceof ComplexRenderTypeToken complex) {
+            ShaderUniformHandler handler = complex.getUniformHandler();
+            if (handler != null) {
+                handler.uniformChanges.forEach((uniform, values) -> {
+                    float[] components = new float[values.length];
+                    for (int index = 0; index < components.length; index++) {
+                        components[index] = values[index];
+                    }
+                    uniforms.vector(uniform, components);
+                });
             }
-            return shader;
-        });
-        return LodestoneRenderTypes.createGenericRenderType(
-                token,
-                name,
-                DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,
-                VertexFormat.Mode.QUADS,
-                LodestoneRenderTypes.builder(
-                        token,
-                        StateShards.ADDITIVE_TRANSPARENCY,
-                        shaderState,
-                        LodestoneRenderTypes.CULL,
-                        LodestoneRenderTypes.LIGHTMAP,
-                        LodestoneRenderTypes.COLOR_WRITE
-                )
-        );
+        }
+        ShaderRenderTypeRequest request = ShaderRenderTypeRequest.builder(name, shaderProgram)
+                .mode(VertexFormat.Mode.QUADS)
+                .uniforms(uniforms.build())
+                .transparency(StateShards.ADDITIVE_TRANSPARENCY)
+                .cull(LodestoneRenderTypes.CULL)
+                .lightmap(LodestoneRenderTypes.LIGHTMAP)
+                .writeMask(LodestoneRenderTypes.COLOR_WRITE)
+                .build();
+        return LodestoneShaderRenderTypeFactory.instance().getOrCreate(request);
     }
 
     /**

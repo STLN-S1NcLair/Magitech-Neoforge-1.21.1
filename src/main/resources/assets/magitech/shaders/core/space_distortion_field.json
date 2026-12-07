@@ -1,0 +1,22 @@
+{
+  "vertex": "magitech:space_distortion_field",
+  "fragment": "magitech:space_distortion_field",
+  "samplers": [
+    { "name": "Sampler0" }
+  ],
+  "uniforms": [
+    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    { "name": "EffectType", "type": "int", "count": 1, "values": [ 0 ] },
+    { "name": "PlaneCenter", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+    { "name": "PlaneRight", "type": "float", "count": 3, "values": [ 1.0, 0.0, 0.0 ] },
+    { "name": "PlaneUp", "type": "float", "count": 3, "values": [ 0.0, 1.0, 0.0 ] },
+    { "name": "PlaneNormal", "type": "float", "count": 3, "values": [ 0.0, 0.0, 1.0 ] },
+    { "name": "PlaneHalfSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+    { "name": "WaveOrigin", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+    { "name": "WaveRadius", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "WaveThickness", "type": "float", "count": 1, "values": [ 0.1 ] },
+    { "name": "MaxDisplacement", "type": "float", "count": 1, "values": [ 0.1 ] },
+    { "name": "WaveFade", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "Time", "type": "float", "count": 1, "values": [ 0.0 ] }
+  ]
+}

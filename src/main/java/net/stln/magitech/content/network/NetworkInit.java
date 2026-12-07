@@ -159,6 +159,16 @@ public class NetworkInit {
                 FieldEffectProcessingVFXPayload.STREAM_CODEC,
                 FieldEffectProcessingVFXPayloadHandler::handleDataOnMainS2C
         );
+        registrar.playToClient(
+                CameraShakePayload.TYPE,
+                CameraShakePayload.STREAM_CODEC,
+                CameraShakePayloadHandler::handle
+        );
+        registrar.playToClient(
+                SpaceDistortionPayload.TYPE,
+                SpaceDistortionPayload.STREAM_CODEC,
+                SpaceDistortionPayloadHandler::handle
+        );
         registrar.playToServer(
                 MachineInspectionRequestPayload.TYPE,
                 MachineInspectionRequestPayload.STREAM_CODEC,

@@ -13,6 +13,7 @@
     { "name": "TimeOffset", "type": "float", "count": 1, "values": [ 0.0 ] },
     { "name": "XFrequency", "type": "float", "count": 1, "values": [ 0.10 ] },
     { "name": "YFrequency", "type": "float", "count": 1, "values": [ 0.08 ] },
-    { "name": "Amplitude", "type": "float", "count": 1, "values": [ 0.85 ] }
+    { "name": "Amplitude", "type": "float", "count": 1, "values": [ 0.85 ] },
+    { "name": "Alpha", "type": "float", "count": 1, "values": [ 1.0 ] }
   ]
 }

@@ -251,4 +251,10 @@ tasks {
     compileJava {
         options.encoding = 'UTF-8'
     }
+    processResources {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+    sourcesJar {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
 }

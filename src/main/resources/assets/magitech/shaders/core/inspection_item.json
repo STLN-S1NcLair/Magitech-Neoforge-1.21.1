@@ -1,6 +1,6 @@
 {
-  "vertex": "magitech:inspection_item",
-  "fragment": "magitech:inspection_item",
+  "vertex": "magitech:distorted_icon",
+  "fragment": "magitech:distorted_icon",
   "samplers": [
     { "name": "Sampler0" }
   ],

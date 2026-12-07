@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
@@ -22,8 +23,9 @@ import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.stln.magitech.Magitech;
-import team.lodestar.lodestone.systems.rendering.shader.ExtendedShaderInstance;
-import team.lodestar.lodestone.systems.rendering.shader.ShaderHolder;
+import net.stln.magitech.core.api.vfx.shader.ClientShaderProgram;
+import net.stln.magitech.core.api.vfx.shader.ShaderUniformSet;
+import net.stln.magitech.internal.render.shader.LodestoneClientShaderProgram;
 
 import java.awt.Color;
 
@@ -38,7 +40,7 @@ public final class MachineInspectionDistortedItemRenderer {
     private static final float ITEM_ICON_ADDITIVE_Z = 175.0F;
     private static final float ITEM_ICON_ADDITIVE_Z_STEP = 5.0F;
     private static final float TEXT_DISTORTION_SPEED = 2400F;
-    private static final ShaderHolder VERTEX_DISTORTED_ITEM_SHADER = new ShaderHolder(
+    private static final ClientShaderProgram VERTEX_DISTORTED_ITEM_SHADER = new LodestoneClientShaderProgram(
             Magitech.id("inspection_item"),
             DefaultVertexFormat.NEW_ENTITY
     );
@@ -61,7 +63,7 @@ public final class MachineInspectionDistortedItemRenderer {
     ) {
         renderFluidIcon(guiGraphics, minecraft, fluid, x, y, fadeAlpha);
 
-        ExtendedShaderInstance shader = VERTEX_DISTORTED_ITEM_SHADER.getShaderInstance();
+        ShaderInstance shader = VERTEX_DISTORTED_ITEM_SHADER.shader().orElse(null);
         if (shader == null) {
             return;
         }
@@ -136,7 +138,7 @@ public final class MachineInspectionDistortedItemRenderer {
             int x,
             int y,
             Color fluidColor,
-            ExtendedShaderInstance shader,
+            ShaderInstance shader,
             float alpha,
             float phaseOffset,
             float zOffset
@@ -166,7 +168,7 @@ public final class MachineInspectionDistortedItemRenderer {
             BufferUploader.drawWithShader(buffer.buildOrThrow());
         } finally {
             pose.popPose();
-            shader.setUniformDefaults();
+            VERTEX_DISTORTED_ITEM_SHADER.resetUniforms();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableBlend();
         }
@@ -215,7 +217,7 @@ public final class MachineInspectionDistortedItemRenderer {
             guiGraphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         }
 
-        ExtendedShaderInstance shader = VERTEX_DISTORTED_ITEM_SHADER.getShaderInstance();
+        ShaderInstance shader = VERTEX_DISTORTED_ITEM_SHADER.shader().orElse(null);
         BakedModel model = minecraft.getItemRenderer().getModel(stack, minecraft.level, null, 0);
         if (shader == null || model.isCustomRenderer()) {
             return;
@@ -266,7 +268,7 @@ public final class MachineInspectionDistortedItemRenderer {
             BakedModel model,
             int x,
             int y,
-            ExtendedShaderInstance shader,
+            ShaderInstance shader,
             float additiveAlpha,
             float phaseOffset,
             float zOffset
@@ -297,23 +299,25 @@ public final class MachineInspectionDistortedItemRenderer {
             BufferUploader.drawWithShader(buffer.buildOrThrow());
         } finally {
             pose.popPose();
-            shader.setUniformDefaults();
+            VERTEX_DISTORTED_ITEM_SHADER.resetUniforms();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableBlend();
         }
     }
 
     private static void setInspectionItemShaderUniforms(
-            ExtendedShaderInstance shader,
+            ShaderInstance shader,
             float additiveAlpha,
             float phaseOffset
     ) {
-        shader.safeGetUniform("Alpha").set(additiveAlpha);
-        shader.safeGetUniform("Speed").set(TEXT_DISTORTION_SPEED);
-        shader.safeGetUniform("TimeOffset").set(phaseOffset);
-        shader.safeGetUniform("XFrequency").set(0.10F);
-        shader.safeGetUniform("YFrequency").set(0.08F);
-        shader.safeGetUniform("Amplitude").set(0.85F);
+        VERTEX_DISTORTED_ITEM_SHADER.applyUniforms(ShaderUniformSet.builder()
+                .floatValue("Alpha", additiveAlpha)
+                .floatValue("Speed", TEXT_DISTORTION_SPEED)
+                .floatValue("TimeOffset", phaseOffset)
+                .floatValue("XFrequency", 0.10F)
+                .floatValue("YFrequency", 0.08F)
+                .floatValue("Amplitude", 0.85F)
+                .build());
     }
 }
 

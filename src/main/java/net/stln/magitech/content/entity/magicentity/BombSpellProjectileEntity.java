@@ -8,6 +8,8 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.stln.magitech.core.api.vfx.camera.CameraShakeApi;
+import net.stln.magitech.core.api.vfx.distortion.SpaceDistortionApi;
 import net.stln.magitech.effect.sound.SoundHelper;
 import net.stln.magitech.effect.visual.TrailRenderHelper;
 import net.stln.magitech.effect.visual.trail.TrailData;
@@ -31,6 +33,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public abstract class BombSpellProjectileEntity extends SpellProjectileEntity {
+    private boolean impactVfxTriggered;
 
     protected BombSpellProjectileEntity(EntityType<? extends BombSpellProjectileEntity> entityType, Level level) {
         super(entityType, level);
@@ -71,6 +74,20 @@ public abstract class BombSpellProjectileEntity extends SpellProjectileEntity {
             }
         }
         return explodeRadius;
+    }
+
+    @Override
+    protected void onHit(HitResult result) {
+        boolean shouldTriggerImpactVfx = !level().isClientSide && !impactVfxTriggered && isValidHit(result);
+        float explosionRadius = shouldTriggerImpactVfx ? getExplosionRadius() : 0.0F;
+        if (shouldTriggerImpactVfx) {
+            impactVfxTriggered = true;
+        }
+        super.onHit(result);
+        if (shouldTriggerImpactVfx) {
+            CameraShakeApi.shakeExplosion(level(), position(), explosionRadius);
+            SpaceDistortionApi.explosion(level(), position(), explosionRadius);
+        }
     }
 
     @Override

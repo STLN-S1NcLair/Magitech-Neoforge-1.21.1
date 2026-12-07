@@ -6,7 +6,8 @@
     "MagitechEntityAttackStrengthMixin"
   ],
   "client": [
-    "MagitechItemRendererMixin"
+    "MagitechItemRendererMixin",
+    "MagitechCameraShakeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

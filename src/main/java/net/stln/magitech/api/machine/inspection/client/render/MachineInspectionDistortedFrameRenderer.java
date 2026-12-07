@@ -4,14 +4,16 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.stln.magitech.Magitech;
+import net.stln.magitech.core.api.vfx.shader.ClientShaderProgram;
+import net.stln.magitech.core.api.vfx.shader.ShaderUniformSet;
+import net.stln.magitech.internal.render.shader.LodestoneClientShaderProgram;
 import net.stln.magitech.feature.element.Element;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
-import team.lodestar.lodestone.systems.rendering.shader.ExtendedShaderInstance;
-import team.lodestar.lodestone.systems.rendering.shader.ShaderHolder;
 
 import java.awt.Color;
 
@@ -45,7 +47,7 @@ public final class MachineInspectionDistortedFrameRenderer {
     private static final int MANA_DISTORTED_FRAME_COUNT = 16;
     private static final float MANA_DISTORTED_FRAME_TIME = 2.0F;
     private static final int MANA_GAUGE_HEIGHT = 8;
-    private static final ShaderHolder DISTORTED_INSPECTION_BORDER_SHADER = new ShaderHolder(
+    private static final ClientShaderProgram DISTORTED_INSPECTION_BORDER_SHADER = new LodestoneClientShaderProgram(
             Magitech.id("inspection_border"),
             DefaultVertexFormat.POSITION_TEX_COLOR
     );
@@ -196,7 +198,7 @@ public final class MachineInspectionDistortedFrameRenderer {
     }
 
     private static void renderManaFrame(GuiGraphics guiGraphics, int x, int y, Element element, float fadeAlpha) {
-        ExtendedShaderInstance shader = DISTORTED_INSPECTION_BORDER_SHADER.getShaderInstance();
+        ShaderInstance shader = DISTORTED_INSPECTION_BORDER_SHADER.shader().orElse(null);
         if (shader == null) {
             guiGraphics.setColor(1.0F, 1.0F, 1.0F, fadeAlpha);
             try {
@@ -283,7 +285,7 @@ public final class MachineInspectionDistortedFrameRenderer {
                     2000.0F
             );
         } finally {
-            shader.setUniformDefaults();
+            DISTORTED_INSPECTION_BORDER_SHADER.resetUniforms();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableDepthTest();
             RenderSystem.disableBlend();
@@ -292,7 +294,7 @@ public final class MachineInspectionDistortedFrameRenderer {
 
     private static void renderManaFramePass(
             GuiGraphics guiGraphics,
-            ExtendedShaderInstance shader,
+            ShaderInstance shader,
             int x,
             int y,
             int width,
@@ -321,7 +323,6 @@ public final class MachineInspectionDistortedFrameRenderer {
                 0.0F,
                 phaseOffset
         );
-        shader.safeGetUniform("Speed").set(420.0F);
         VFXBuilders.createScreen()
                 .setShader(shader)
                 .setTexture(INSPECTION_MANA)
@@ -348,7 +349,7 @@ public final class MachineInspectionDistortedFrameRenderer {
             float partialTick,
             float phaseOffset
     ) {
-        ExtendedShaderInstance shader = DISTORTED_INSPECTION_BORDER_SHADER.getShaderInstance();
+        ShaderInstance shader = DISTORTED_INSPECTION_BORDER_SHADER.shader().orElse(null);
         if (shader == null || width <= 0 || height <= 0) {
             return;
         }
@@ -404,7 +405,7 @@ public final class MachineInspectionDistortedFrameRenderer {
                     .blit(guiGraphics.pose());
             guiGraphics.bufferSource().endBatch();
         } finally {
-            shader.setUniformDefaults();
+            DISTORTED_INSPECTION_BORDER_SHADER.resetUniforms();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableBlend();
         }
@@ -443,7 +444,7 @@ public final class MachineInspectionDistortedFrameRenderer {
             int height,
             float fadeAlpha
     ) {
-        ExtendedShaderInstance shader = DISTORTED_INSPECTION_BORDER_SHADER.getShaderInstance();
+        ShaderInstance shader = DISTORTED_INSPECTION_BORDER_SHADER.shader().orElse(null);
         if (shader == null) {
             return;
         }
@@ -490,7 +491,7 @@ public final class MachineInspectionDistortedFrameRenderer {
                     .blit(guiGraphics.pose());
             guiGraphics.bufferSource().endBatch();
         } finally {
-            shader.setUniformDefaults();
+            DISTORTED_INSPECTION_BORDER_SHADER.resetUniforms();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableDepthTest();
             RenderSystem.disableBlend();
@@ -498,7 +499,7 @@ public final class MachineInspectionDistortedFrameRenderer {
     }
 
     private static void setInspectionBorderShaderUniforms(
-            ExtendedShaderInstance shader,
+            ShaderInstance shader,
             int width,
             int height,
             int marginX,
@@ -524,7 +525,7 @@ public final class MachineInspectionDistortedFrameRenderer {
     }
 
     private static void setInspectionTextureShaderUniforms(
-            ExtendedShaderInstance shader,
+            ShaderInstance shader,
             float width,
             int height,
             int marginX,
@@ -539,24 +540,26 @@ public final class MachineInspectionDistortedFrameRenderer {
             float frameBlend,
             float phaseOffset
     ) {
-        shader.safeGetUniform("Width").set((float) width);
-        shader.safeGetUniform("Height").set((float) height);
-        shader.safeGetUniform("MarginX").set((float) marginX);
-        shader.safeGetUniform("MarginY").set((float) marginY);
-        shader.safeGetUniform("BorderSize").set(borderSize);
-        shader.safeGetUniform("TileWidth").set(tileWidth);
-        shader.safeGetUniform("TileHeight").set(tileHeight);
-        shader.safeGetUniform("TextureSize").set(textureWidth);
-        shader.safeGetUniform("TextureWidth").set(textureWidth);
-        shader.safeGetUniform("TextureHeight").set(textureHeight);
-        shader.safeGetUniform("PixelScale").set(INSPECTION_BORDER_PIXEL_SCALE);
-        shader.safeGetUniform("Speed").set(420.0F);
-        shader.safeGetUniform("Intensity").set(INSPECTION_BORDER_DISTORTION_INTENSITY);
-        shader.safeGetUniform("YFrequency").set(5.0F);
-        shader.safeGetUniform("XFrequency").set(5.0F);
-        shader.safeGetUniform("FrameCount").set(frameCount);
-        shader.safeGetUniform("FrameIndex").set(frameIndex);
-        shader.safeGetUniform("FrameBlend").set(frameBlend);
-        shader.safeGetUniform("TimeOffset").set(phaseOffset);
+        DISTORTED_INSPECTION_BORDER_SHADER.applyUniforms(ShaderUniformSet.builder()
+                .floatValue("Width", width)
+                .floatValue("Height", (float) height)
+                .floatValue("MarginX", (float) marginX)
+                .floatValue("MarginY", (float) marginY)
+                .floatValue("BorderSize", borderSize)
+                .floatValue("TileWidth", tileWidth)
+                .floatValue("TileHeight", tileHeight)
+                .floatValue("TextureSize", textureWidth)
+                .floatValue("TextureWidth", textureWidth)
+                .floatValue("TextureHeight", textureHeight)
+                .floatValue("PixelScale", INSPECTION_BORDER_PIXEL_SCALE)
+                .floatValue("Speed", 420.0F)
+                .floatValue("Intensity", INSPECTION_BORDER_DISTORTION_INTENSITY)
+                .floatValue("YFrequency", 5.0F)
+                .floatValue("XFrequency", 5.0F)
+                .floatValue("FrameCount", frameCount)
+                .floatValue("FrameIndex", frameIndex)
+                .floatValue("FrameBlend", frameBlend)
+                .floatValue("TimeOffset", phaseOffset)
+                .build());
     }
 }
