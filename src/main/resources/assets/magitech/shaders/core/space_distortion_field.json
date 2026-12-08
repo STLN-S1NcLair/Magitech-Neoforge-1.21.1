@@ -14,6 +14,7 @@
     { "name": "PlaneHalfSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
     { "name": "WaveOrigin", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
     { "name": "WaveRadius", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "WaveMaxRadius", "type": "float", "count": 1, "values": [ 1.0 ] },
     { "name": "WaveThickness", "type": "float", "count": 1, "values": [ 0.1 ] },
     { "name": "MaxDisplacement", "type": "float", "count": 1, "values": [ 0.1 ] },
     { "name": "WaveFade", "type": "float", "count": 1, "values": [ 0.0 ] },

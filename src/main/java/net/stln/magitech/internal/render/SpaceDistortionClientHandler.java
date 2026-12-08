@@ -65,7 +65,8 @@ public final class SpaceDistortionClientHandler {
             float maxRadius,
             float shellThickness,
             float maxDisplacementBlocks,
-            int durationTicks
+            int durationTicks,
+            boolean easeOutMotion
     ) {
         if (level == null || origin == null
                 || !Double.isFinite(origin.x) || !Double.isFinite(origin.y) || !Double.isFinite(origin.z)
@@ -86,6 +87,7 @@ public final class SpaceDistortionClientHandler {
                 shellThickness,
                 maxDisplacementBlocks,
                 durationTicks,
+                easeOutMotion,
                 level.getGameTime()
         ));
     }
@@ -107,7 +109,8 @@ public final class SpaceDistortionClientHandler {
         Iterator<ActiveWave> iterator = ACTIVE_WAVES.iterator();
         while (iterator.hasNext()) {
             ActiveWave wave = iterator.next();
-            if (currentGameTime - wave.startTick >= wave.durationTicks) {
+            wave.advanceAge(currentGameTime);
+            if (wave.isExpired()) {
                 iterator.remove();
             }
         }
@@ -135,7 +138,7 @@ public final class SpaceDistortionClientHandler {
         float partialTick = Math.max(0.0F, Math.min(1.0F,
                 event.getPartialTick().getGameTimeDeltaPartialTick(false)));
         double renderTime = level.getGameTime() + partialTick;
-        SceneDistortionRenderer.render(camera, renderTime, FRAME_PLANES, ACTIVE_WAVES);
+        SceneDistortionRenderer.render(camera, renderTime, partialTick, FRAME_PLANES, ACTIVE_WAVES);
         FRAME_PLANES.clear();
     }
 
@@ -175,13 +178,82 @@ public final class SpaceDistortionClientHandler {
     ) {
     }
 
-    public record ActiveWave(
-            Vec3 origin,
-            float maxRadius,
-            float shellThickness,
-            float maxDisplacementBlocks,
-            int durationTicks,
-            long startTick
-    ) {
+    public static final class ActiveWave {
+        private final Vec3 origin;
+        private final float maxRadius;
+        private final float shellThickness;
+        private final float maxDisplacementBlocks;
+        private final int durationTicks;
+        private final boolean easeOutMotion;
+        private long lastGameTime;
+        private int previousAge;
+        private int currentAge;
+
+        private ActiveWave(
+                Vec3 origin,
+                float maxRadius,
+                float shellThickness,
+                float maxDisplacementBlocks,
+                int durationTicks,
+                boolean easeOutMotion,
+                long startGameTime
+        ) {
+            this.origin = origin;
+            this.maxRadius = maxRadius;
+            this.shellThickness = shellThickness;
+            this.maxDisplacementBlocks = maxDisplacementBlocks;
+            this.durationTicks = durationTicks;
+            this.easeOutMotion = easeOutMotion;
+            this.lastGameTime = startGameTime;
+        }
+
+        private void advanceAge(long gameTime) {
+            long elapsedTicks = gameTime - lastGameTime;
+            lastGameTime = gameTime;
+            if (elapsedTicks <= 0L) {
+                return;
+            }
+
+            int remainingTicks = durationTicks - currentAge;
+            if (remainingTicks > 0) {
+                int advancedTicks = (int) Math.min(remainingTicks, elapsedTicks);
+                currentAge += advancedTicks;
+                previousAge = currentAge - 1;
+            } else {
+                previousAge = currentAge;
+            }
+        }
+
+        private boolean isExpired() {
+            return previousAge >= durationTicks && currentAge >= durationTicks;
+        }
+
+        double interpolatedAge(float partialTick) {
+            return previousAge + (currentAge - previousAge) * partialTick;
+        }
+
+        Vec3 origin() {
+            return origin;
+        }
+
+        float maxRadius() {
+            return maxRadius;
+        }
+
+        float shellThickness() {
+            return shellThickness;
+        }
+
+        float maxDisplacementBlocks() {
+            return maxDisplacementBlocks;
+        }
+
+        int durationTicks() {
+            return durationTicks;
+        }
+
+        boolean easeOutMotion() {
+            return easeOutMotion;
+        }
     }
 }

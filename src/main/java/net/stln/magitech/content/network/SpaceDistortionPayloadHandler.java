@@ -24,7 +24,8 @@ public final class SpaceDistortionPayloadHandler {
                         payload.maxRadius(),
                         payload.shellThickness(),
                         payload.maxDisplacementBlocks(),
-                        payload.durationTicks()
+                        payload.durationTicks(),
+                        payload.easeOutMotion()
                 );
             }
         });

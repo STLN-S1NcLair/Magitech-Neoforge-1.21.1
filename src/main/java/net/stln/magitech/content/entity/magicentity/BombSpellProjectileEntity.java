@@ -33,8 +33,6 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public abstract class BombSpellProjectileEntity extends SpellProjectileEntity {
-    private boolean impactVfxTriggered;
-
     protected BombSpellProjectileEntity(EntityType<? extends BombSpellProjectileEntity> entityType, Level level) {
         super(entityType, level);
     }
@@ -77,20 +75,6 @@ public abstract class BombSpellProjectileEntity extends SpellProjectileEntity {
     }
 
     @Override
-    protected void onHit(HitResult result) {
-        boolean shouldTriggerImpactVfx = !level().isClientSide && !impactVfxTriggered && isValidHit(result);
-        float explosionRadius = shouldTriggerImpactVfx ? getExplosionRadius() : 0.0F;
-        if (shouldTriggerImpactVfx) {
-            impactVfxTriggered = true;
-        }
-        super.onHit(result);
-        if (shouldTriggerImpactVfx) {
-            CameraShakeApi.shakeExplosion(level(), position(), explosionRadius);
-            SpaceDistortionApi.explosion(level(), position(), explosionRadius);
-        }
-    }
-
-    @Override
     protected void tickTrail() {
         Element element = getElement();
         Function<VFXBuilders.WorldVFXBuilder, VFXBuilders.WorldVFXBuilder> builderFunc = TrailRenderHelper.defaultBuilderFunc();
@@ -107,6 +91,9 @@ public abstract class BombSpellProjectileEntity extends SpellProjectileEntity {
 
     @Override
     protected void playHitSound() {
+        float explosionRadius = getExplosionRadius();
         SoundHelper.broadcastSound(level(), position(), getHitGroundSoundEvent().get(), SoundHelper.getSoundSource(getOwner()), 10.0F);
+        CameraShakeApi.shakeExplosion(level(), position(), explosionRadius);
+        SpaceDistortionApi.explosion(level(), position(), explosionRadius);
     }
 }

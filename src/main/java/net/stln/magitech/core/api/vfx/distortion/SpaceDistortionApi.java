@@ -15,10 +15,11 @@ import net.stln.magitech.internal.render.SpaceDistortionClientHandler;
  * Requests world-space refraction effects on the background scene.
  */
 public final class SpaceDistortionApi {
-    private static final float EXPLOSION_RADIUS_MULTIPLIER = 3.0F;
-    private static final float EXPLOSION_STRENGTH_FACTOR = 0.05F;
+    private static final float EXPLOSION_RADIUS_MULTIPLIER = 2.0F;
+    private static final float EXPLOSION_STRENGTH_FACTOR = 0.20F;
     private static final float EXPLOSION_THICKNESS_FACTOR = 0.05F;
-    private static final int EXPLOSION_DURATION_TICKS = 20;
+    private static final int EXPLOSION_DURATION_TICKS = 25;
+    private static final float EXPLOSION_SYNC_DISTANCE = 64.0F;
 
     private SpaceDistortionApi() {
     }
@@ -74,10 +75,24 @@ public final class SpaceDistortionApi {
             float maxDisplacementBlocks,
             int durationTicks
     ) {
+        wave(level, origin, maxRadius, shellThickness, maxDisplacementBlocks, durationTicks, maxRadius, false);
+    }
+
+    private static void wave(
+            Level level,
+            Vec3 origin,
+            float maxRadius,
+            float shellThickness,
+            float maxDisplacementBlocks,
+            int durationTicks,
+            float syncDistance,
+            boolean easeOutMotion
+    ) {
         if (level == null || !isValidVector(origin)
                 || !Float.isFinite(maxRadius) || maxRadius <= 0.0F
                 || !Float.isFinite(shellThickness) || shellThickness <= 0.0F
                 || !Float.isFinite(maxDisplacementBlocks) || maxDisplacementBlocks <= 0.0F
+                || !Float.isFinite(syncDistance) || syncDistance <= 0.0F
                 || durationTicks <= 0) {
             return;
         }
@@ -90,7 +105,8 @@ public final class SpaceDistortionApi {
                         maxRadius,
                         shellThickness,
                         maxDisplacementBlocks,
-                        durationTicks
+                        durationTicks,
+                        easeOutMotion
                 );
             }
             return;
@@ -104,7 +120,8 @@ public final class SpaceDistortionApi {
                     maxRadius,
                     shellThickness,
                     maxDisplacementBlocks,
-                    durationTicks
+                    durationTicks,
+                    easeOutMotion
             );
             PacketDistributor.sendToPlayersNear(
                     serverLevel,
@@ -112,15 +129,15 @@ public final class SpaceDistortionApi {
                     origin.x,
                     origin.y,
                     origin.z,
-                    maxRadius,
+                    syncDistance,
                     payload
             );
         }
     }
 
     /**
-     * 爆発半径から既定の球状屈折波面を開始します。
-     * Starts a default spherical refraction wavefront derived from an explosion radius.
+     * 爆発半径から既定の球状屈折波面を開始し、サーバーからは爆心の64ブロック以内へ同期します。
+     * Starts a default spherical refraction wavefront derived from an explosion radius and synchronizes it within 64 blocks on the server.
      *
      * @param level 爆発が発生したワールド / world where the explosion occurred
      * @param origin 爆発の起点 / explosion origin
@@ -137,7 +154,9 @@ public final class SpaceDistortionApi {
                 maxRadius,
                 maxRadius * EXPLOSION_THICKNESS_FACTOR,
                 explosionRadius * EXPLOSION_STRENGTH_FACTOR,
-                EXPLOSION_DURATION_TICKS
+                EXPLOSION_DURATION_TICKS,
+                EXPLOSION_SYNC_DISTANCE,
+                true
         );
     }
 

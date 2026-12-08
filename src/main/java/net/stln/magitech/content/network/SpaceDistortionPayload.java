@@ -18,7 +18,8 @@ public record SpaceDistortionPayload(
         float maxRadius,
         float shellThickness,
         float maxDisplacementBlocks,
-        int durationTicks
+        int durationTicks,
+        boolean easeOutMotion
 ) implements CustomPacketPayload {
     public static final Type<SpaceDistortionPayload> TYPE = new Type<>(Magitech.id("space_distortion"));
     private static final StreamCodec<ByteBuf, Vec3> VEC3_CODEC = StreamCodec.of(
@@ -40,14 +41,17 @@ public record SpaceDistortionPayload(
             SpaceDistortionPayload::maxDisplacementBlocks,
             ByteBufCodecs.VAR_INT,
             SpaceDistortionPayload::durationTicks,
-            (origin, radius, thickness, displacement, duration) -> new SpaceDistortionPayload(
+            ByteBufCodecs.BOOL,
+            SpaceDistortionPayload::easeOutMotion,
+            (origin, radius, thickness, displacement, duration, easeOut) -> new SpaceDistortionPayload(
                     origin.x,
                     origin.y,
                     origin.z,
                     radius,
                     thickness,
                     displacement,
-                    duration
+                    duration,
+                    easeOut
             )
     );
 

@@ -22,6 +22,8 @@ import net.stln.magitech.content.damage.DamageTypeInit;
 import net.stln.magitech.content.sound.SoundInit;
 import net.stln.magitech.core.api.mana.flow.ManaFlowRule;
 import net.stln.magitech.core.api.mana.handler.MachineBlockEntityManaHandler;
+import net.stln.magitech.core.api.vfx.camera.CameraShakeApi;
+import net.stln.magitech.core.api.vfx.distortion.SpaceDistortionApi;
 import net.stln.magitech.effect.sound.SoundHelper;
 import net.stln.magitech.effect.visual.preset.PointVFX;
 import net.stln.magitech.effect.visual.preset.PresetHelper;
@@ -80,7 +82,10 @@ public class ShockBlasterBlockEntity extends ManaMachineBlockEntity {
         if (manaHandler.consumeMana(MANA_PER_BLAST) == MANA_PER_BLAST) {
             blast(level, pos, state);
             level.blockEvent(pos, state.getBlock(), BLAST_EVENT, 0);
-            SoundHelper.broadcastSound(level, getBlastOrigin(pos), SoundInit.SHOCKVANE.get(), SoundSource.BLOCKS, 3.0F);
+            Vec3 blastOrigin = getBlastOrigin(pos);
+            SoundHelper.broadcastSound(level, blastOrigin, SoundInit.SHOCKVANE.get(), SoundSource.BLOCKS, 3.0F);
+            CameraShakeApi.shakeExplosion(level, blastOrigin, (float) EXPLOSION_RADIUS);
+            SpaceDistortionApi.explosion(level, blastOrigin, (float) EXPLOSION_RADIUS);
         }
         chargeTicksElapsed = 0;
     }

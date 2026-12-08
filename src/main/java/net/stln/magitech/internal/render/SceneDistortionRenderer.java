@@ -37,7 +37,6 @@ import java.util.List;
  */
 @OnlyIn(Dist.CLIENT)
 public final class SceneDistortionRenderer {
-    private static final float EXPLOSION_FADE_START = 0.8F;
     private static final ResourceLocation FIELD_SHADER_ID = Magitech.id("space_distortion_field");
     private static final ResourceLocation COMPOSITE_SHADER_ID = Magitech.id("space_distortion_composite");
 
@@ -70,12 +69,10 @@ public final class SceneDistortionRenderer {
                     () -> {
                         bindTexture(0, activeSceneCopy == null ? 0 : activeSceneCopy.getColorTextureId());
                         bindTexture(1, activeDisplacementField == null ? 0 : activeDisplacementField.getColorTextureId());
-                        bindTexture(2, activeSceneTarget == null ? 0 : activeSceneTarget.getDepthTextureId());
                     },
                     () -> {
                         bindTexture(0, 0);
                         bindTexture(1, 0);
-                        bindTexture(2, 0);
                     }
             );
 
@@ -103,6 +100,7 @@ public final class SceneDistortionRenderer {
     public static void render(
             Camera camera,
             double renderTime,
+            float partialTick,
             List<PlaneRequest> planes,
             List<ActiveWave> waves
     ) {
@@ -147,6 +145,7 @@ public final class SceneDistortionRenderer {
                         .vector("PlaneHalfSize", plane.width() * 0.5F, plane.height() * 0.5F)
                         .floatValue("MaxDisplacement", plane.maxDisplacementBlocks())
                         .floatValue("WaveRadius", 0.0F)
+                        .floatValue("WaveMaxRadius", 0.0F)
                         .floatValue("WaveThickness", 0.0F)
                         .vector("WaveOrigin", 0.0F, 0.0F, 0.0F)
                         .floatValue("WaveFade", 0.0F)
@@ -156,12 +155,17 @@ public final class SceneDistortionRenderer {
             }
 
             for (ActiveWave wave : waves) {
-                double elapsed = renderTime - wave.startTick();
-                if (elapsed < 0.0D || elapsed >= wave.durationTicks()) {
+                double elapsed = wave.interpolatedAge(partialTick);
+                if (elapsed < 0.0D || elapsed > wave.durationTicks()) {
                     continue;
                 }
-                float progress = (float) (elapsed / wave.durationTicks());
-                float fade = waveFade(progress);
+                float lifetimeProgress = (float) (elapsed / wave.durationTicks());
+                float motionProgress = wave.easeOutMotion()
+                        ? easeOutCubic(lifetimeProgress)
+                        : lifetimeProgress;
+                float fade = wave.easeOutMotion()
+                        ? 1.0F - motionProgress
+                        : waveFade(lifetimeProgress);
                 if (fade <= 0.0F) {
                     continue;
                 }
@@ -174,11 +178,12 @@ public final class SceneDistortionRenderer {
                         .vector("PlaneNormal", 0.0F, 0.0F, 1.0F)
                         .vector("PlaneHalfSize", 0.0F, 0.0F)
                         .floatValue("MaxDisplacement", wave.maxDisplacementBlocks())
-                        .floatValue("WaveRadius", wave.maxRadius() * progress)
+                        .floatValue("WaveRadius", wave.maxRadius() * motionProgress)
+                        .floatValue("WaveMaxRadius", wave.maxRadius())
                         .floatValue("WaveThickness", wave.shellThickness())
                         .vector("WaveOrigin", (float) originView.x, (float) originView.y, (float) originView.z)
                         .floatValue("WaveFade", fade)
-                        .floatValue("Time", (float) (renderTime / 20.0D))
+                        .floatValue("Time", motionProgress)
                         .build();
                 drawFieldPass(uniforms);
             }
@@ -344,12 +349,14 @@ public final class SceneDistortionRenderer {
     }
 
     private static float waveFade(float progress) {
-        if (progress <= EXPLOSION_FADE_START) {
-            return 1.0F;
-        }
-        float t = Math.max(0.0F, Math.min(1.0F,
-                (progress - EXPLOSION_FADE_START) / (1.0F - EXPLOSION_FADE_START)));
+        float t = Math.max(0.0F, Math.min(1.0F, progress));
         return 1.0F - t * t * (3.0F - 2.0F * t);
+    }
+
+    private static float easeOutCubic(float progress) {
+        float t = Math.max(0.0F, Math.min(1.0F, progress));
+        float inverse = 1.0F - t;
+        return 1.0F - inverse * inverse * inverse;
     }
 
     private static void bindTexture(int slot, int textureId) {
