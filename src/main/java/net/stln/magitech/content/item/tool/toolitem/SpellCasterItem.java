@@ -12,6 +12,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.stln.magitech.content.item.component.ComponentInit;
 import net.stln.magitech.content.item.component.SpellComponent;
+import net.stln.magitech.data.DataAttachmentInit;
 import net.stln.magitech.feature.magic.spell.ISpell;
 import net.stln.magitech.feature.tool.property.IToolProperty;
 import net.stln.magitech.feature.tool.property.ToolProperties;
@@ -96,8 +97,9 @@ public abstract class SpellCasterItem extends SynthesisedToolItem {
                 SpellComponent spells = ComponentHelper.getSpells(threadbound);
                 ISpell spell = spells.getSelectedSpell();
 
+                boolean charging = livingEntity.getData(DataAttachmentInit.SPELL_CHARGE).charge().remaining() > 0;
                 spell.end(level, livingEntity, stack, hand, !level.isClientSide);
-                if (!level.isClientSide && isLongSpell(spell)) {
+                if (!level.isClientSide && isLongSpell(spell) && !charging) {
                     damage(stack, user, level);
                 }
             });
