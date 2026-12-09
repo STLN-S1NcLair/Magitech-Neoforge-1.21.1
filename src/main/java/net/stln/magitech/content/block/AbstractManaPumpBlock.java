@@ -170,15 +170,10 @@ public abstract class AbstractManaPumpBlock extends ManaContainerBlock implement
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        super.animateTick(state, level, pos, random);
-        Vec3 dir = switch (state.getValue(FACING).getAxis().choose(0, 1, 2)) {
-            case 0 -> new Vec3(1, 0, 0);
-            case 1 -> new Vec3(0, 1, 0);
-            case 2 -> new Vec3(0, 0, 1);
-            default -> Vec3.ZERO;
-        };
+        Vec3 dir = Vec3.atLowerCornerOf(state.getValue(FACING).getNormal());
+        Vec3 oppositeDir = dir.reverse();
         Function3<Level, Vec3, Element, ParticleEffectSpawner> supplier = (lvl, vec, elm) -> PresetHelper.longer(SquareParticles.squareShrinkParticle(lvl, vec, elm));
         PointVFX.ring(level, pos.getCenter().add(dir.scale(0.5)), Element.MANA, supplier, dir, 1, 0.05F, 0.05F, 0.0F);
-        PointVFX.ring(level, pos.getCenter().add(dir.scale(-0.5)), Element.MANA, supplier, dir.reverse(), 1, 0.05F, 0.05F, 0.0F);
+        PointVFX.ring(level, pos.getCenter().add(oppositeDir.scale(0.5)), Element.MANA, supplier, oppositeDir, 1, 0.05F, 0.05F, 0.0F);
     }
 }

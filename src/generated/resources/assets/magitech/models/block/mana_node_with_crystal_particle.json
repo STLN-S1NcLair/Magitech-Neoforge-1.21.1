@@ -1,0 +1,6 @@
+{
+  "parent": "magitech:block/mana_node",
+  "textures": {
+    "particle": "magitech:block/fluorite_crystal_cluster"
+  }
+}
