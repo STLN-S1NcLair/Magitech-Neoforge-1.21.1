@@ -8,7 +8,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.stln.magitech.content.gui.ThreadboundMenu;
 import net.stln.magitech.content.item.IThreadBoundItem;
-import net.stln.magitech.content.item.ThreadBoundItem;
 import net.stln.magitech.helper.CuriosHelper;
 
 import java.util.Objects;
@@ -26,6 +25,11 @@ public class OpenThreadBoundPageScreenPayLoadHandler {
             player.openMenu(new SimpleMenuProvider(
                     (containerId, playerInventory, player2) -> new ThreadboundMenu(containerId, playerInventory),
                     Component.literal(player.getItemInHand(InteractionHand.MAIN_HAND).getHoverName().getString())
+            ));
+        } else if (player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof IThreadBoundItem) {
+            player.openMenu(new SimpleMenuProvider(
+                    (containerId, playerInventory, player2) -> new ThreadboundMenu(containerId, playerInventory),
+                    Component.literal(player.getItemInHand(InteractionHand.OFF_HAND).getHoverName().getString())
             ));
         } else {
             CuriosHelper.getThreadBoundStack(player).ifPresent(stack -> player.openMenu(new SimpleMenuProvider(

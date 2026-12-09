@@ -8,7 +8,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.stln.magitech.content.item.ItemInit;
-import net.stln.magitech.content.item.ThreadBoundItem;
+import net.stln.magitech.content.item.IThreadBoundItem;
 import net.stln.magitech.content.item.ThreadPageItem;
 import net.stln.magitech.content.item.component.ComponentInit;
 import net.stln.magitech.content.item.component.SpellComponent;
@@ -29,13 +29,13 @@ public class ThreadboundMenu extends AbstractContainerMenu {
     private final int containerColumns = 5;
 
     public ThreadboundMenu(int containerId, Inventory playerInv) {
-        this(containerId, playerInv, playerInv.player, playerInv.player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ThreadBoundItem ? playerInv.player.getItemInHand(InteractionHand.MAIN_HAND) : playerInv.player.getItemInHand(InteractionHand.OFF_HAND));
+        this(containerId, playerInv, playerInv.player, playerInv.player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof IThreadBoundItem ? playerInv.player.getItemInHand(InteractionHand.MAIN_HAND) : playerInv.player.getItemInHand(InteractionHand.OFF_HAND));
     }
 
     public ThreadboundMenu(int containerId, Inventory playerInv, Player player, ItemStack threadbound) {
         super(GuiInit.THREADBOUND_MENU.get(), containerId);
 
-        if (!(threadbound.getItem() instanceof ThreadBoundItem)) {
+        if (!(threadbound.getItem() instanceof IThreadBoundItem)) {
             threadbound = CuriosHelper.getThreadBoundStack(player).orElse(ItemStack.EMPTY);
         }
         this.threadbound = threadbound;
@@ -93,7 +93,7 @@ public class ThreadboundMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(@NotNull Player player) {
-        return CuriosHelper.getThreadBoundStack(player).isPresent() || player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ThreadBoundItem || player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof ThreadBoundItem;
+        return CuriosHelper.getThreadBoundStack(player).isPresent() || player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof IThreadBoundItem || player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof IThreadBoundItem;
     }
 
     private void addInventory(Inventory playerInventory) {
