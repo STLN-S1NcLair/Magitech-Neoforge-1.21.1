@@ -109,6 +109,20 @@ public class RenderTypeTokenInit {
             token -> createDistortedRenderType("magitech_field_effect_distorted", token, WORLD_DISTORTED_SHADER)
     );
 
+    public static final RenderTypeProvider FIELD_EFFECT_SURFACE_RIPPLE = new RenderTypeProvider(
+            token -> createDistortedRenderType("magitech_field_effect_surface_ripple", token, WORLD_DISTORTED_SHADER)
+    );
+
+    public static final RenderTypeToken FIELD_EFFECT_SURFACE_RIPPLE_TEXTURE = createWorldDistortedToken(
+            Magitech.id("textures/vfx/field_effect_surface.png"),
+            1,
+            0.0F,
+            0.0F
+    ).addUniformHandler(handler -> {
+        handler.modifyUniform("SurfaceRipple", 1.0F);
+        handler.modifyUniform("RippleStrength", 0.65F);
+    });
+
     /**
      * ワールド上の歪みテクスチャをシェーダーへ接続するトークンを作成します。
      * Creates a token that connects a world-distorted texture to the shader.

@@ -18,6 +18,8 @@
     { "name": "XFrequency", "type": "float", "count": 1, "values": [ 5.0 ] },
     { "name": "YFrequency", "type": "float", "count": 1, "values": [ 5.0 ] },
     { "name": "DistortionScale", "type": "float", "count": 1, "values": [ 1.0 ] },
-    { "name": "DistortionMargin", "type": "float", "count": 1, "values": [ 0.0 ] }
+    { "name": "DistortionMargin", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "SurfaceRipple", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "RippleStrength", "type": "float", "count": 1, "values": [ 0.65 ] }
   ]
 }
