@@ -198,7 +198,6 @@ public class ModBlockTagsProvider extends HolderTagsProvider<Block> {
                  BlockInit.ALCHECRYSITE_BRICK_WALL,
                  BlockInit.ALCHECRYSITE_TILES,
                  BlockInit.FLUORITE_BLOCK,
-                 BlockInit.FLUORITE_PILLAR,
                  BlockInit.FLUORITE_BRICKS,
                  BlockInit.FLUORITE_BRICK_STAIRS,
                  BlockInit.FLUORITE_BRICK_SLAB,

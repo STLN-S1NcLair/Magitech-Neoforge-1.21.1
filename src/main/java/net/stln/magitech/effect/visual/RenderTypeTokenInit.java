@@ -139,11 +139,33 @@ public class RenderTypeTokenInit {
             float timeOffset,
             float distortionMargin
     ) {
+        return createWorldDistortedToken(texture, atlasSize, timeOffset, distortionMargin, 1.0F);
+    }
+
+    /**
+     * 振幅倍率を指定してワールド歪みテクスチャ用のトークンを作成します。
+     * Creates a world-distorted texture token with an explicit amplitude scale.
+     *
+     * @param texture 使用するテクスチャ / texture to use
+     * @param atlasSize アトラスの1辺のタイル数 / number of tiles on one atlas edge
+     * @param timeOffset 歪みの時間オフセット / distortion time offset
+     * @param distortionMargin 歪みを受ける正規化余白 / normalized margin that receives distortion
+     * @param amplitudeScale UV変位量の倍率 / multiplier for UV displacement
+     * @return ワールド歪み用トークン / token for world distortion
+     */
+    public static RenderTypeToken createWorldDistortedToken(
+            ResourceLocation texture,
+            int atlasSize,
+            float timeOffset,
+            float distortionMargin,
+            float amplitudeScale
+    ) {
         return RenderTypeToken.createToken(texture)
                 .addUniformHandler(handler -> {
                     handler.modifyUniform("AtlasSize", (float) atlasSize);
                     handler.modifyUniform("TimeOffset", timeOffset);
                     handler.modifyUniform("DistortionMargin", distortionMargin);
+                    handler.modifyUniform("AmplitudeScale", amplitudeScale);
                 });
     }
 

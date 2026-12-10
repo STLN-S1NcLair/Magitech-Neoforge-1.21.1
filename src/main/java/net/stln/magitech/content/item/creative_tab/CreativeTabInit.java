@@ -175,7 +175,6 @@ public class CreativeTabInit {
                 output.accept(BlockInit.CUT_VESPERITE_SLAB_ITEM.get());
                 output.accept(BlockInit.CUT_VESPERITE_WALL_ITEM.get());
                 output.accept(BlockInit.FLUORITE_BLOCK_ITEM.get());
-                output.accept(BlockInit.FLUORITE_PILLAR_ITEM.get());
                 output.accept(BlockInit.FLUORITE_BRICKS_ITEM.get());
                 output.accept(BlockInit.FLUORITE_BRICK_STAIRS_ITEM.get());
                 output.accept(BlockInit.FLUORITE_BRICK_SLAB_ITEM.get());

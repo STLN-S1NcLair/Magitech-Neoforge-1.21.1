@@ -588,18 +588,6 @@ public class BlockInit {
                             .strength(1.5F, 2.0F)
             ));
     public static final DeferredItem<BlockItem> FLUORITE_BLOCK_ITEM = ItemInit.ITEMS.register("fluorite_block", key -> new TooltipTextBlockItem(FLUORITE_BLOCK.get(), new Item.Properties()));
-    public static final DeferredBlock<FluoritePillarBlock> FLUORITE_PILLAR = BLOCKS.registerBlock("fluorite_pillar",
-            FluoritePillarBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN)
-                    .sound(CRYSTAL_SOUND)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.5F, 2.0F)
-                    .lightLevel(state -> 15)
-                    .noOcclusion());
-    public static final DeferredItem<BlockItem> FLUORITE_PILLAR_ITEM = ItemInit.ITEMS.register("fluorite_pillar", key -> new TooltipTextBlockItem(FLUORITE_PILLAR.get(), new Item.Properties()));
-    public static final Supplier<BlockEntityType<FluoritePillarBlockEntity>> FLUORITE_PILLAR_ENTITY =
-            BLOCK_ENITIES.register("fluorite_pillar", () -> BlockEntityType.Builder.of(
-                    FluoritePillarBlockEntity::new, FLUORITE_PILLAR.get()).build(null));
     public static final DeferredBlock<Block> FLUORITE_BRICKS = BLOCKS.registerBlock("fluorite_bricks",
             (properties) -> new Block(
                     BlockBehaviour.Properties.ofFullCopy(BlockInit.FLUORITE_BLOCK.get())
@@ -940,16 +928,21 @@ public class BlockInit {
             BLOCK_ENITIES.register("mana_lantern", () -> BlockEntityType.Builder.of(
                     ManaLanternBlockEntity::new, MANA_LANTERN.get()).build(null));
 
-    public static final DeferredBlock<RotatedPillarBlock> MANA_LAMP_PILLAR = BLOCKS.registerBlock("mana_lamp_pillar",
-            RotatedPillarBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(MANA_LANTERN.get())
-                    .lightLevel(state -> 15));
+    public static final DeferredBlock<ManaLampPillarBlock> MANA_LAMP_PILLAR = BLOCKS.registerBlock("mana_lamp_pillar",
+            (properties) -> new ManaLampPillarBlock(
+                    BlockBehaviour.Properties.ofFullCopy(FLUXIUM_ENCLOSURE.get())
+                            .lightLevel(state -> 15)
+            ));
     public static final DeferredItem<BlockItem> MANA_LAMP_PILLAR_ITEM = ItemInit.ITEMS.register("mana_lamp_pillar", key -> new TooltipTextBlockItem(MANA_LAMP_PILLAR.get(), new Item.Properties()));
+    public static final Supplier<BlockEntityType<ManaLampPillarBlockEntity>> MANA_LAMP_PILLAR_ENTITY =
+            BLOCK_ENITIES.register("mana_lamp_pillar", () -> BlockEntityType.Builder.of(
+                    ManaLampPillarBlockEntity::new, MANA_LAMP_PILLAR.get()).build(null));
 
     public static final DeferredBlock<ManaLampPillarBaseBlock> MANA_LAMP_PILLAR_BASE = BLOCKS.registerBlock("mana_lamp_pillar_base",
-            ManaLampPillarBaseBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(MANA_LANTERN.get())
-                    .lightLevel(state -> 5));
+            (properties) -> new ManaLampPillarBaseBlock(
+                    BlockBehaviour.Properties.ofFullCopy(FLUXIUM_ENCLOSURE.get())
+                            .lightLevel(state -> 5)
+            ));
     public static final DeferredItem<BlockItem> MANA_LAMP_PILLAR_BASE_ITEM = ItemInit.ITEMS.register("mana_lamp_pillar_base", key -> new TooltipTextBlockItem(MANA_LAMP_PILLAR_BASE.get(), new Item.Properties()));
 
     public static void registerBlocks(IEventBus eventBus) {

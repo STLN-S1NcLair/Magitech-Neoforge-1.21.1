@@ -147,7 +147,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 block -> createSlabItemTable(BlockInit.CUT_VESPERITE_SLAB.get()));
         dropSelf(BlockInit.CUT_VESPERITE_WALL.get());
         dropSelf(BlockInit.FLUORITE_BLOCK.get());
-        dropSelf(BlockInit.FLUORITE_PILLAR.get());
         dropSelf(BlockInit.FLUORITE_BRICKS.get());
         dropSelf(BlockInit.FLUORITE_BRICK_STAIRS.get());
          add(BlockInit.FLUORITE_BRICK_SLAB.get(),

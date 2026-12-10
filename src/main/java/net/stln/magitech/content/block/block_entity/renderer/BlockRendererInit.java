@@ -23,6 +23,7 @@ public class BlockRendererInit {
         event.registerBlockEntityRenderer(BlockInit.CRUSHER_ENTITY.get(), CrusherBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(BlockInit.COMPRESSOR_ENTITY.get(), CompressorBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(BlockInit.ENVIROMETER_ENTITY.get(), EnvirometerBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(BlockInit.MANA_LAMP_PILLAR_ENTITY.get(), ManaLampPillarBlockEntityRenderer::new);
     }
 
 }

@@ -99,7 +99,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         slabBlockWithItem(BlockInit.CUT_VESPERITE_SLAB.get(), BlockInit.CUT_VESPERITE.get());
         wallBlockWithItem(BlockInit.CUT_VESPERITE_WALL.get(), BlockInit.CUT_VESPERITE.get());
         blockWithItem(BlockInit.FLUORITE_BLOCK.get());
-        axisHandModeledBlockWithItem(BlockInit.FLUORITE_PILLAR.get());
         blockWithItem(BlockInit.FLUORITE_BRICKS.get());
          stairsBlockWithItem(BlockInit.FLUORITE_BRICK_STAIRS.get(), BlockInit.FLUORITE_BRICKS.get());
          slabBlockWithItem(BlockInit.FLUORITE_BRICK_SLAB.get(), BlockInit.FLUORITE_BRICKS.get());
