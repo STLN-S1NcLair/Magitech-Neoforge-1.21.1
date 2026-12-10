@@ -143,6 +143,8 @@ public class CreativeTabInit {
                 output.accept(BlockInit.SULFUR_BLOCK_ITEM.get());
                 output.accept(BlockInit.MISTALIA_PETALS_ITEM.get());
                 output.accept(BlockInit.MANA_LANTERN_ITEM.get());
+                output.accept(BlockInit.MANA_LAMP_PILLAR_ITEM.get());
+                output.accept(BlockInit.MANA_LAMP_PILLAR_BASE_ITEM.get());
                 output.accept(BlockInit.ALCHECRYSITE_ITEM.get());
                 output.accept(BlockInit.ALCHECRYSITE_STAIRS_ITEM.get());
                 output.accept(BlockInit.ALCHECRYSITE_SLAB_ITEM.get());

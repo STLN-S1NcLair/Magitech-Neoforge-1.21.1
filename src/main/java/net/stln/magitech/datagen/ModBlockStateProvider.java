@@ -170,6 +170,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crystalClusterBlock(BlockInit.SULFUR_CRYSTAL_CLUSTER.get());
         luminousShardBlock(BlockInit.LUMINOUS_SHARD.get());
         manaLanternBlock(BlockInit.MANA_LANTERN.get());
+        axisHandModeledBlockWithItem(BlockInit.MANA_LAMP_PILLAR.get());
+        directionalHandModeledBlockWithItem(BlockInit.MANA_LAMP_PILLAR_BASE.get());
         mistaliaPetalsBlock(BlockInit.MISTALIA_PETALS.get());
         riftSpawnerBlock(BlockInit.RIFT_SPAWNER.get());
         trapHatchBlock(BlockInit.TRAP_HATCH.get());

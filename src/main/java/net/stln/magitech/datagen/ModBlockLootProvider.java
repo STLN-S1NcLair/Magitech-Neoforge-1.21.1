@@ -229,6 +229,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 block -> createSingleItemTableWithSilkTouch(block, BlockInit.SCORCHED_SOIL));
         dropSelf(BlockInit.SCORCHED_SOIL.get());
         dropSelf(BlockInit.MANA_LANTERN.get());
+        dropSelf(BlockInit.MANA_LAMP_PILLAR.get());
+        dropSelf(BlockInit.MANA_LAMP_PILLAR_BASE.get());
         add(BlockInit.MISTALIA_PETALS.get(),
                 block -> createPetalsDrops(BlockInit.MISTALIA_PETALS.get()));
         add(BlockInit.MANA_BERRY_BUSH.get(), block -> createBushDrops(BlockInit.MANA_BERRY_BUSH.get(), ItemInit.MANA_BERRIES.get()));

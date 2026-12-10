@@ -940,6 +940,18 @@ public class BlockInit {
             BLOCK_ENITIES.register("mana_lantern", () -> BlockEntityType.Builder.of(
                     ManaLanternBlockEntity::new, MANA_LANTERN.get()).build(null));
 
+    public static final DeferredBlock<RotatedPillarBlock> MANA_LAMP_PILLAR = BLOCKS.registerBlock("mana_lamp_pillar",
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(MANA_LANTERN.get())
+                    .lightLevel(state -> 15));
+    public static final DeferredItem<BlockItem> MANA_LAMP_PILLAR_ITEM = ItemInit.ITEMS.register("mana_lamp_pillar", key -> new TooltipTextBlockItem(MANA_LAMP_PILLAR.get(), new Item.Properties()));
+
+    public static final DeferredBlock<ManaLampPillarBaseBlock> MANA_LAMP_PILLAR_BASE = BLOCKS.registerBlock("mana_lamp_pillar_base",
+            ManaLampPillarBaseBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(MANA_LANTERN.get())
+                    .lightLevel(state -> 5));
+    public static final DeferredItem<BlockItem> MANA_LAMP_PILLAR_BASE_ITEM = ItemInit.ITEMS.register("mana_lamp_pillar_base", key -> new TooltipTextBlockItem(MANA_LAMP_PILLAR_BASE.get(), new Item.Properties()));
+
     public static void registerBlocks(IEventBus eventBus) {
         Magitech.LOGGER.info("Registering Blocks for" + Magitech.MOD_ID);
         BLOCKS.register(eventBus);

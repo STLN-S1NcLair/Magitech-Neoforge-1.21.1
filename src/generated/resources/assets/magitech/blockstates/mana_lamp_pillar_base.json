@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "magitech:block/mana_lamp_pillar_base",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "magitech:block/mana_lamp_pillar_base",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "magitech:block/mana_lamp_pillar_base",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "magitech:block/mana_lamp_pillar_base",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "magitech:block/mana_lamp_pillar_base"
+    },
+    "facing=west": {
+      "model": "magitech:block/mana_lamp_pillar_base",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

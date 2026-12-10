@@ -245,6 +245,8 @@
   "block.magitech.scorched_soil": "焦熱の土壌",
   "block.magitech.luminous_shard": "発光の欠片",
   "block.magitech.mana_lantern": "マナのランタン",
+  "block.magitech.mana_lamp_pillar": "マナランプの支柱",
+  "block.magitech.mana_lamp_pillar_base": "マナランプの支柱の基礎",
   "field_influence.magitech.heat": "加熱",
   "field_influence.magitech.cooling": "冷却",
   "field_effect.magitech.heated": "灼熱",

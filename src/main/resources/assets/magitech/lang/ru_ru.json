@@ -166,6 +166,8 @@
   "block.magitech.scorched_grass_soil": "Обугленная Почва с Травой",
   "block.magitech.scorched_soil": "Обугленная Почва",
   "block.magitech.mana_lantern": "Фонарь маны",
+  "block.magitech.mana_lamp_pillar": "Стойка мана-лампы",
+  "block.magitech.mana_lamp_pillar_base": "Основание стойки мана-лампы",
   "fluid_type.magitech.sulfuric_acid": "Серная Кислота",
   "fluid_type.magitech.mana_potion": "Зелье Маны",
   "fluid_type.magitech.healing_potion": "Целебное Зелье",

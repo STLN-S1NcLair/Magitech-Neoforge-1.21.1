@@ -253,6 +253,8 @@
   "block.magitech.luminous_shard": "Luminous Shard",
 
   "block.magitech.mana_lantern": "Mana Lantern",
+  "block.magitech.mana_lamp_pillar": "Mana Lamp Pillar",
+  "block.magitech.mana_lamp_pillar_base": "Mana Lamp Pillar Base",
   "field_influence.magitech.heat": "Heat",
   "field_influence.magitech.cooling": "Cooling",
   "field_effect.magitech.heated": "Heated",
