@@ -731,7 +731,7 @@
   "trait.magitech.fossilization": "Fossilization",
   "trait.magitech.description.fossilization": "Increases power when health is low",
   "trait.magitech.fragile": "Fragile",
-  "trait.magitech.description.fragile": "Boosts stats except durability\nReduces durability",
+  "trait.magitech.description.fragile": "Boosts power and continuity\nReduces durability and may break when durability is consumed",
   "trait.magitech.temperature_difference": "Temperature Difference",
   "trait.magitech.description.temperature_difference": "Increases power during daytime\nImproves handling at night",
   "trait.magitech.growth": "Growth",

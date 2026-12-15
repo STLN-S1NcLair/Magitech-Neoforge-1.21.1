@@ -10,9 +10,11 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -50,6 +52,14 @@ public abstract class Trait implements TraitLike {
 
     public List<ToolPropertyModifier> modifyProperty(Player player, Level level, ItemStack stack, int traitLevel, ToolProperties properties) {
         return new ArrayList<>();
+    }
+
+    /**
+     * Handles durability damage before vanilla processing. Return true to consume the event.
+     * バニラの処理前に耐久ダメージを処理する。処理済みの場合は true を返す。
+     */
+    public boolean handleDurabilityDamage(ItemStack stack, ServerLevel level, LivingEntity entity, int traitLevel, int amount) {
+        return false;
     }
 
     public void modifyAttribute(Player player, Level level, ItemStack stack, int traitLevel, ToolProperties properties, List<ItemAttributeModifiers.Entry> entries) {

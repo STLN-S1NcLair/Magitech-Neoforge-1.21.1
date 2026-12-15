@@ -734,7 +734,7 @@
   "trait.magitech.fossilization": "化石化",
   "trait.magitech.description.fossilization": "体力低下時、威力強化",
   "trait.magitech.fragile": "脆弱",
-  "trait.magitech.description.fragile": "耐久を除くステータス強化\n耐久弱化",
+  "trait.magitech.description.fragile": "威力、連続性強化\n耐久弱化、耐久消費時に確率でツールが破損する",
   "trait.magitech.temperature_difference": "温度差",
   "trait.magitech.description.temperature_difference": "昼の間、威力強化\n夜の間、操作性強化",
   "trait.magitech.growth": "成長",

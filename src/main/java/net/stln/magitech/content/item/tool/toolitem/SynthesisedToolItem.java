@@ -354,6 +354,17 @@ public abstract class SynthesisedToolItem extends Item implements LeftClickOverr
 
     @Override
     public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+        if (entity != null && entity.hasInfiniteMaterials()) {
+            return 0;
+        }
+        if (amount > 0 && entity != null && entity.level() instanceof ServerLevel serverLevel
+                && !ComponentHelper.isBroken(stack)) {
+            for (TraitInstance instance : TraitHelper.getTrait(stack)) {
+                if (instance.trait().handleDurabilityDamage(stack, serverLevel, entity, instance.level(), amount)) {
+                    return 0;
+                }
+            }
+        }
         if (stack.getMaxDamage() - stack.getDamageValue() - 1 <= amount) {
             if (stack.getMaxDamage() - stack.getDamageValue() <= amount) {
                 return 0;
