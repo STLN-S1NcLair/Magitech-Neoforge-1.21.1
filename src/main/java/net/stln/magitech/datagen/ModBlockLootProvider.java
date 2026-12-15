@@ -22,6 +22,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.stln.magitech.content.block.BlockInit;
 import net.stln.magitech.content.block.ChillerBlock;
 import net.stln.magitech.content.block.HeatBurnerBlock;
+import net.stln.magitech.content.block.RiftSpawnerBlock;
 import net.stln.magitech.content.block.ThermalManaFurnaceBlock;
 import net.stln.magitech.content.item.ItemInit;
 import org.jetbrains.annotations.NotNull;
@@ -85,7 +86,13 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         ));
 //        dropSelf(BlockInit.CREATIVE_MANA_SOURCE.get());
 //        dropSelf(BlockInit.CREATIVE_MANA_SINK.get());
-        dropSelf(BlockInit.RIFT_SPAWNER.get());
+        add(BlockInit.RIFT_SPAWNER.get(), block -> LootTable.lootTable().withPool(
+                LootPool.lootPool()
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(RiftSpawnerBlock.HALF, DoubleBlockHalf.LOWER)))
+                        .add(LootItem.lootTableItem(block.asItem()))
+        ));
         dropSelf(BlockInit.TRAP_HATCH.get());
         add(BlockInit.FLUORITE_ORE.get(),
                 block -> createOreDrop(BlockInit.FLUORITE_ORE.get(), ItemInit.FLUORITE.get()));

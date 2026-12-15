@@ -26,7 +26,7 @@ import java.util.Optional;
 @net.neoforged.fml.common.asm.enumextension.NamedEnum()
 @net.neoforged.fml.common.asm.enumextension.NetworkedEnum(NetworkedEnum.NetworkCheck.BIDIRECTIONAL)
 public enum Element implements StringRepresentable, IExtensibleEnum {
-    MANA("mana", new Color(0xA0FFD0), new Color(0xA0FFA0), new Color(0x00F0D0), new Color(0x005060), DamageTypeInit.MANA_DAMAGE, Optional.of(AttributeInit.MANA_SPELL_POWER)),
+    MANA("mana", new Color(0xA0FFD0), new Color(0x7FFF7F), new Color(0x00F0D0), new Color(0x005060), DamageTypeInit.MANA_DAMAGE, Optional.of(AttributeInit.MANA_SPELL_POWER)),
     EMBER("ember", new Color(0xFF2000), new Color(0xFFA000), new Color(0xFF2000), new Color(0x400000), DamageTypeInit.EMBER_DAMAGE, Optional.of(AttributeInit.EMBER_SPELL_POWER)),
     GLACE("glace", new Color(0x00FFF0), new Color(0x60FFE0), new Color(0x40A0FF), new Color(0x002840), DamageTypeInit.GLACE_DAMAGE, Optional.of(AttributeInit.GLACE_SPELL_POWER)),
     SURGE("surge", new Color(0x3000FF), new Color(0x3030FF), new Color(0x8080FF), new Color(0x000840), DamageTypeInit.SURGE_DAMAGE, Optional.of(AttributeInit.SURGE_SPELL_POWER)),

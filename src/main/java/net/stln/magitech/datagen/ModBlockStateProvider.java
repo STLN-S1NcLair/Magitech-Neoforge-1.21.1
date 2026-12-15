@@ -6,6 +6,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.PinkPetalsBlock;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -515,12 +516,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void riftSpawnerBlock(Block block) {
-        ModelFile idle = models().cubeAll("rift_spawner", Magitech.id("block/machine/fluxium/fluxium_enclosure"));
-        ModelFile active = models().cubeAll("rift_spawner_active", Magitech.id("block/machine/fluxium/chiller_lit"));
+        ModelFile item = models().getExistingFile(Magitech.id("block/rift_spawner"));
+        ModelFile lower = models().getExistingFile(Magitech.id("block/rift_spawner_botom"));
+        ModelFile upper = models().getExistingFile(Magitech.id("block/rift_spawner_top"));
         getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile(state.getValue(BlockStatePropertyInit.ACTIVE) ? active : idle)
+                .modelFile(state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER ? lower : upper)
                 .build());
-        simpleBlockItem(block, idle);
+        simpleBlockItem(block, item);
     }
 
     private void trapHatchBlock(Block block) {

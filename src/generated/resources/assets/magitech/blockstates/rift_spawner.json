@@ -1,10 +1,10 @@
 {
   "variants": {
-    "active=false": {
-      "model": "magitech:block/rift_spawner"
+    "half=lower": {
+      "model": "magitech:block/rift_spawner_botom"
     },
-    "active=true": {
-      "model": "magitech:block/rift_spawner_active"
+    "half=upper": {
+      "model": "magitech:block/rift_spawner_top"
     }
   }
 }

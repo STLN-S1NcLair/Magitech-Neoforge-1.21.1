@@ -360,6 +360,90 @@ public final class AdditiveRectangleRenderer {
         }
     }
 
+    /**
+     * 指定したUV領域を使い、BlockEntityのローカル面をワールド基準の歪み座標付きで一括描画します。
+     * Renders BlockEntity-local planes in one batch using a selected UV region and world-based distortion coordinates.
+     *
+     * <p>UVの端から半テクセル内側をサンプリングし、隣接する領域の色が混ざるのを防ぎます。
+     * Sampling is inset by half a texel to prevent colors from adjacent regions from bleeding together.</p>
+     */
+    public static void renderLocalWorldPlanesDoubleSidedTextureRegionGradientBatch(
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            List<LocalWorldPlane> planes,
+            RenderTypeToken texture,
+            Color primary,
+            Color secondary,
+            float alpha,
+            RenderTypeProvider renderTypeProvider,
+            int textureWidth,
+            int textureHeight,
+            float minU,
+            float minV,
+            float maxU,
+            float maxV
+    ) {
+        Objects.requireNonNull(poseStack, "poseStack");
+        Objects.requireNonNull(bufferSource, "bufferSource");
+        Objects.requireNonNull(planes, "planes");
+        Objects.requireNonNull(texture, "texture");
+        Objects.requireNonNull(primary, "primary");
+        Objects.requireNonNull(secondary, "secondary");
+        Objects.requireNonNull(renderTypeProvider, "renderTypeProvider");
+        if (planes.isEmpty() || alpha <= 0.0F) {
+            return;
+        }
+        if (textureWidth <= 0 || textureHeight <= 0) {
+            throw new IllegalArgumentException("Texture dimensions must be positive");
+        }
+        if (minU < 0.0F || minV < 0.0F || maxU > 1.0F || maxV > 1.0F
+                || minU >= maxU || minV >= maxV) {
+            throw new IllegalArgumentException("Texture region must be a non-empty area inside the texture");
+        }
+
+        VFXBuilders.WorldVFXBuilder builder = additiveBuilder(renderTypeProvider, texture, primary, alpha)
+                .replaceBufferSource(bufferSource);
+        var consumer = builder.getVertexConsumer();
+        var supplier = builder.getSupplier();
+        for (LocalWorldPlane plane : planes) {
+            Objects.requireNonNull(plane, "plane");
+            if (plane.width() <= 0.0F || plane.height() <= 0.0F) {
+                continue;
+            }
+
+            Vector3f[] localVertices = createVertices(
+                    plane.localCenter(),
+                    plane.localRight(),
+                    plane.localUp(),
+                    plane.width(),
+                    plane.height()
+            );
+            Vector3f[] worldVertices = createVertices(
+                    plane.worldCenter(),
+                    plane.worldRight(),
+                    plane.worldUp(),
+                    plane.width(),
+                    plane.height()
+            );
+            placeTextureRegionPlane(
+                    poseStack,
+                    supplier,
+                    consumer,
+                    builder,
+                    localVertices,
+                    worldVertices,
+                    textureWidth,
+                    textureHeight,
+                    minU,
+                    minV,
+                    maxU,
+                    maxV,
+                    primary,
+                    secondary
+            );
+        }
+    }
+
     private static void renderWorldPlanesDoubleSidedTileBatch(
             PoseStack poseStack,
             Camera camera,
@@ -461,6 +545,63 @@ public final class AdditiveRectangleRenderer {
         float v0 = tileY * tileWidth + texel * 0.5F;
         float u1 = (tileX + 1) * tileWidth - texel * 0.5F;
         float v1 = (tileY + 1) * tileWidth - texel * 0.5F;
+
+        placeAtlasQuad(
+                poseStack,
+                supplier,
+                consumer,
+                builder,
+                vertices,
+                distortionCoordinates,
+                u0,
+                v0,
+                u1,
+                v1,
+                primary,
+                secondary
+        );
+        placeAtlasQuad(
+                poseStack,
+                supplier,
+                consumer,
+                builder,
+                new Vector3f[]{vertices[3], vertices[2], vertices[1], vertices[0]},
+                new int[]{distortionCoordinates[3], distortionCoordinates[2], distortionCoordinates[1], distortionCoordinates[0]},
+                u0,
+                v1,
+                u1,
+                v0,
+                primary,
+                secondary
+        );
+    }
+
+    private static void placeTextureRegionPlane(
+            PoseStack poseStack,
+            VFXBuilders.VertexConsumerActor supplier,
+            VertexConsumer consumer,
+            VFXBuilders.WorldVFXBuilder builder,
+            Vector3f[] vertices,
+            Vector3f[] worldVertices,
+            int textureWidth,
+            int textureHeight,
+            float minU,
+            float minV,
+            float maxU,
+            float maxV,
+            Color primary,
+            Color secondary
+    ) {
+        int[] distortionCoordinates = new int[worldVertices.length];
+        for (int index = 0; index < worldVertices.length; index++) {
+            distortionCoordinates[index] = encodeDistortionCoordinate(worldVertices[index]);
+        }
+        float halfTexelU = 0.5F / textureWidth;
+        float halfTexelV = 0.5F / textureHeight;
+        float u0 = minU + halfTexelU;
+        float v0 = minV + halfTexelV;
+        float u1 = maxU - halfTexelU;
+        float v1 = maxV - halfTexelV;
 
         placeAtlasQuad(
                 poseStack,

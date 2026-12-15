@@ -25,7 +25,9 @@ public class CombatHelper {
         if (target.level().isClientSide) return;
         if (!target.isInvulnerableTo(source) && target instanceof LivingEntity living) {
             float targetHealth = living.getHealth();
-            living.setLastHurtByMob(caster);
+            if (caster != null) {
+                living.setLastHurtByMob(caster);
+            }
             if (caster instanceof Player player) {
                 player.awardStat(Stats.DAMAGE_DEALT, Math.round((targetHealth - living.getHealth()) * 10));
             }

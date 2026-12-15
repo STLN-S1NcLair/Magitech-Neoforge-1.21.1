@@ -56,6 +56,7 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
                         )
         );
+        this.add(EntityInit.MANAPHOR_ENTITY.get(), LootTable.lootTable());
     }
 
     @Override

@@ -169,6 +169,16 @@ public class NetworkInit {
                 SpaceDistortionPayload.STREAM_CODEC,
                 SpaceDistortionPayloadHandler::handle
         );
+        registrar.playToClient(
+                RiftSpawnerPortalEventPayload.TYPE,
+                RiftSpawnerPortalEventPayload.STREAM_CODEC,
+                RiftSpawnerPortalEventPayload::handle
+        );
+        registrar.playToClient(
+                RiftSpawnerRewardVFXPayload.TYPE,
+                RiftSpawnerRewardVFXPayload.STREAM_CODEC,
+                RiftSpawnerRewardVFXPayload::handle
+        );
         registrar.playToServer(
                 MachineInspectionRequestPayload.TYPE,
                 MachineInspectionRequestPayload.STREAM_CODEC,

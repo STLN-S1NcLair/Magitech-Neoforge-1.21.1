@@ -34,7 +34,7 @@ import java.util.function.Supplier;
 
 public class ManaWispEntity extends SpellProjectileEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
-    private static final long MANA_AMOUNT = 10_000L;
+    private static final long MANA_AMOUNT = 20_000L;
     private static final int SEARCH_RADIUS = 5;
     private static final int TARGET_SCAN_INTERVAL = 10;
     private static final int MAX_LIFETIME = 1200;

@@ -1,6 +1,7 @@
 package net.stln.magitech.feature.magic;
 
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.stats.Stats;
@@ -37,7 +38,6 @@ import java.util.Optional;
 import java.util.Set;
 
 public class MagicPerformanceHelper {
-
     private static double getSpellAttributeValue(LivingEntity caster, @Nullable ItemStack wand, Holder<Attribute> attribute) {
         double value = caster.getAttributeValue(attribute);
         if (!(caster instanceof Player player) || wand == null) return value;
@@ -146,9 +146,10 @@ public class MagicPerformanceHelper {
     public static void applyRawMagicDamage(@Nullable LivingEntity caster, @Nullable ItemStack wand, Entity target, DamageSource source, float effectiveDamage) {
 
         if (target != null && CombatHelper.isAttackTarget(target)) {
+            DamageSource damageSource = getEnvironmentDamageSourceIfUnattributed(caster, source);
 
             if (target.invulnerableTime < 10) {
-                CombatHelper.applyDamage(caster, target, source, effectiveDamage);
+                CombatHelper.applyDamage(caster, target, damageSource, effectiveDamage);
             }
             if (wand != null && wand.getItem() instanceof SpellCasterItem spellCasterItem) {
                 if (caster instanceof Player player) {
@@ -156,6 +157,24 @@ public class MagicPerformanceHelper {
                 }
             }
         }
+    }
+
+    private static DamageSource getEnvironmentDamageSourceIfUnattributed(@Nullable LivingEntity caster, DamageSource source) {
+        String messageId = source.type().msgId();
+        if (caster != null
+                || source.getEntity() != null
+                || source.getDirectEntity() != null
+                || !messageId.startsWith("magitech_")) {
+            return source;
+        }
+
+        String environmentMessageKey = "death.attack.magitech_environment_" + messageId.substring("magitech_".length());
+        return new DamageSource(source.typeHolder(), source.getEntity(), source.getDirectEntity(), source.sourcePositionRaw()) {
+            @Override
+            public Component getLocalizedDeathMessage(LivingEntity entity) {
+                return Component.translatable(environmentMessageKey, entity.getDisplayName());
+            }
+        };
     }
 
     // 実際のPropertyヘルパー
