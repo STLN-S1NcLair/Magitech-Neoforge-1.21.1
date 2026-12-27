@@ -73,11 +73,11 @@ public class BlockBreakEvent {
                     instances.forEach((instance) -> {
                         if (!pos1.equals(pos)) {
                             boolean traitBreak = !blockList.contains(pos1);
-                            BreakBlockPayload payload = new BreakBlockPayload(pos1, pos, player.getUUID(), flag[0] && traitBreak);
-                            PacketDistributor.sendToAllPlayers(payload);
                             if (flag[0]) {
                                 BlockState blockState = event.getLevel().getBlockState(pos1);
                                 if (traitBreak) {
+                                    BreakBlockPayload payload = new BreakBlockPayload(pos1, pos, player.getUUID(), flag[0]);
+                                    PacketDistributor.sendToAllPlayers(payload);
                                     instance.trait().onBreakBlock(player, event.getPlayer().level(), tool, instance.level(), properties, blockState, pos1, 1, false);
                                 }
 
@@ -91,10 +91,9 @@ public class BlockBreakEvent {
                                 flag[0] = false;
                             }
                         } else {
-                            BreakBlockPayload payload = new BreakBlockPayload(pos1, pos, player.getUUID(), flag[0]);
-                            PacketDistributor.sendToAllPlayers(payload);
                             if (flag[0]) {
-                                instance.trait().onBreakBlock(player, event.getPlayer().level(), tool, instance.level(), partToolItem.getAppliedProperties(player, event.getPlayer().level(), tool), state, pos1, 1, true);
+                                BreakBlockPayload payload = new BreakBlockPayload(pos1, pos, player.getUUID(), flag[0]);
+                                PacketDistributor.sendToAllPlayers(payload);
                                 instance.trait().onBreakBlock(player, event.getPlayer().level(), tool, instance.level(), properties, state, pos1, 1, true);
                                 flag[0] = false;
                             }

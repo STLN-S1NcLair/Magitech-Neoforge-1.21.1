@@ -229,9 +229,9 @@ public abstract class SynthesisedToolItem extends Item implements LeftClickOverr
         if (stack.has(ComponentInit.PROGRESSION_COMPONENT)) {
             ComponentHelper.updateProgression(stack, 0, integer -> integer + 1);
             int progression = ComponentHelper.getProgression(stack);
-            double coefficient = getUpgradedProperties(stack).getOrId(ToolPropertyInit.MAX_PROGRESSION_COEFFICIENT.get());
             int maxProgression = ComponentHelper.getMaxProgression(stack);
             if (progression >= maxProgression) {
+                double coefficient = getUpgradedProperties(stack).getOrId(ToolPropertyInit.MAX_PROGRESSION_COEFFICIENT.get());
                 ComponentHelper.updateTier(stack, 0, integer -> integer + 1);
                 ComponentHelper.updateUpgradePoint(stack, value -> value + 1);
                 ComponentHelper.updateProgression(stack, 0, integer -> 0);
