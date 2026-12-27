@@ -37,9 +37,10 @@ public class DropLootEvent {
         if (tool.getItem() instanceof SynthesisedToolItem partToolItem && !ComponentHelper.isBroken(tool)) {
 
             List<TraitInstance> instances = TraitHelper.getTrait(tool);
+            ToolProperties properties = partToolItem.getAppliedProperties(player, player.level(), tool);
 
             instances.forEach(instance -> {
-                instance.trait().onBlockLooting(player, player.level(), tool, instance.level(), partToolItem.getAppliedProperties(player, player.level(), tool), event.getState(), event.getPos(), drops);
+                instance.trait().onBlockLooting(player, player.level(), tool, instance.level(), properties, event.getState(), event.getPos(), drops);
             });
         }
     }
@@ -60,9 +61,10 @@ public class DropLootEvent {
         if (tool.getItem() instanceof SynthesisedToolItem partToolItem && !ComponentHelper.isBroken(tool)) {
 
             List<TraitInstance> instances = TraitHelper.getTrait(tool);
+            ToolProperties properties = partToolItem.getAppliedProperties(player, player.level(), tool);
 
             instances.forEach(instance -> {
-                instance.trait().onEntityLooting(player, player.level(), tool, instance.level(), partToolItem.getAppliedProperties(player, player.level(), tool), drops);
+                instance.trait().onEntityLooting(player, player.level(), tool, instance.level(), properties, drops);
             });
         }
     }

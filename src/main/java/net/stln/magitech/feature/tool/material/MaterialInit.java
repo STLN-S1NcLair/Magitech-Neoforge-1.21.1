@@ -1,5 +1,6 @@
 package net.stln.magitech.feature.tool.material;
 
+import com.google.common.base.Suppliers;
 import net.neoforged.bus.api.IEventBus;
 import net.stln.magitech.Magitech;
 import net.stln.magitech.feature.element.Element;
@@ -765,7 +766,8 @@ public class MaterialInit {
     private static float order = 0F;
 
     private static DeferredToolMaterial<ToolMaterial> register(String name, DeferredTrait<Trait> trait, Supplier<ToolProperties> properties) {
-        return REGISTER.register(name, () -> new ToolMaterial(order++, properties, trait));
+        Supplier<ToolProperties> cached = Suppliers.memoize(properties::get);
+        return REGISTER.register(name, () -> new ToolMaterial(order++, cached, trait));
     }
 
     public static void registerMaterials(IEventBus bus) {

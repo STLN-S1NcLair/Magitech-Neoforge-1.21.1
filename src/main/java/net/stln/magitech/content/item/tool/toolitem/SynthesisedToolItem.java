@@ -70,11 +70,11 @@ import net.stln.magitech.helper.ClientHelper;
 import net.stln.magitech.helper.CombatHelper;
 import net.stln.magitech.helper.ComponentHelper;
 import net.stln.magitech.helper.DataMapHelper;
-import net.stln.magitech.registry.DeferredToolProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
@@ -82,6 +82,8 @@ import java.util.function.UnaryOperator;
 public abstract class SynthesisedToolItem extends Item implements LeftClickOverrideItem {
 
     private final ToolTypeLike toolTypeLike;
+    private record DefaultKey(Item item, List<ToolMaterial> materials) {}
+    private static final Map<DefaultKey, ToolProperties> DEFAULT_CACHE = new ConcurrentHashMap<>();
 
     public SynthesisedToolItem(Properties settings, ToolTypeLike toolTypeLike) {
         super(settings);
@@ -98,21 +100,25 @@ public abstract class SynthesisedToolItem extends Item implements LeftClickOverr
     public static ToolProperties getDefaultProperties(ItemStack stack) {
         List<ToolMaterial> materials = ComponentHelper.getPartMaterials(stack);
         if (!materials.isEmpty()) {
-            SynthesisedToolItem item = (SynthesisedToolItem) stack.getItem();
-            ToolType toolType = item.getToolType();
-            ToolProperties baseProperties = toolType.defaultProperties().get();
-            ToolCategory category = baseProperties.getCategory();
-            ToolProperties result = new ToolProperties(category);
+            DefaultKey key = new DefaultKey(stack.getItem(), List.copyOf(materials));
+            return DEFAULT_CACHE.computeIfAbsent(key, k -> {
+                SynthesisedToolItem item = (SynthesisedToolItem) k.item();
+                List<ToolMaterial> materials1 = k.materials();
+                ToolType toolType = item.getToolType();
+                ToolProperties baseProperties = toolType.defaultProperties().get();
+                ToolCategory category = baseProperties.getCategory();
+                ToolProperties result = new ToolProperties(category);
 
-            List<ToolType.PartData> parts = toolType.parts();
-            for (int i = 0; i < materials.size(); i++) {
-                ToolMaterial toolMaterial = materials.get(i);
-                ToolType.PartData toolPart = parts.get(i);
-                float weight = toolPart.weight();
-                ToolProperties materialProp = category.cast(toolMaterial.properties().get());
-                result = ToolPropertyHelper.simpleAdd(result, ToolPropertyHelper.scalarMul(ToolPropertyHelper.simpleMul(baseProperties, materialProp), weight / parts.size()));
-            }
-            return result;
+                List<ToolType.PartData> parts = toolType.parts();
+                for (int i = 0; i < materials1.size(); i++) {
+                    ToolMaterial toolMaterial = materials1.get(i);
+                    ToolType.PartData toolPart = parts.get(i);
+                    float weight = toolPart.weight();
+                    ToolProperties materialProp = category.cast(toolMaterial.properties().get());
+                    result = ToolPropertyHelper.simpleAdd(result, ToolPropertyHelper.scalarMul(ToolPropertyHelper.simpleMul(baseProperties, materialProp), weight / parts.size()));
+                }
+                return result;
+            }).copy();
         } else return new ToolProperties(ToolCategoryInit.NONE);
     }
 
@@ -682,12 +688,12 @@ public abstract class SynthesisedToolItem extends Item implements LeftClickOverr
         int level = super.getEnchantmentLevel(stack, enchantment);
         final int[] add = {0};
         final int[] enhance = {0};
-        TraitHelper.getTrait(stack).forEach(((instance) -> {
-            add[0] = Math.max(add[0], instance.trait().addEnchantments(stack, instance.level(), getUpgradedProperties(stack), enchantment, level));
-        }));
-        TraitHelper.getTrait(stack).forEach(((instance) -> {
-            enhance[0] += instance.trait().enhanceEnchantments(stack, instance.level(), getUpgradedProperties(stack), enchantment, add[0] + level);
-        }));
+        List<TraitInstance> traits = TraitHelper.getTrait(stack);
+        ToolProperties properties = getUpgradedProperties(stack);
+        traits.forEach(((instance) -> {
+            add[0] = Math.max(add[0], instance.trait().addEnchantments(stack, instance.level(), properties, enchantment, level));}));
+        traits.forEach(((instance) -> {
+            enhance[0] += instance.trait().enhanceEnchantments(stack, instance.level(), properties, enchantment, add[0] + level);}));
         return Math.max(0, level + add[0] + enhance[0]);
     }
 
@@ -704,20 +710,23 @@ public abstract class SynthesisedToolItem extends Item implements LeftClickOverr
     // CALL METHODS
 
     public void callTraitDamageEntity(Level world, Player user, Entity target, ItemStack stack) {
+        ToolProperties properties = getAppliedProperties(user, world, stack);
         TraitHelper.getTrait(stack).forEach(((instance) -> {
-            instance.trait().onDamageEntity(user, world, stack, instance.level(), getAppliedProperties(user, world, stack), target);
+            instance.trait().onDamageEntity(user, world, stack, instance.level(), properties, target);
         }));
     }
 
     public void callTestRepair(Level world, Player user, int amount, ItemStack stack) {
+        ToolProperties properties = getAppliedProperties(user, world, stack);
         TraitHelper.getTrait(stack).forEach(((instance) -> {
-            instance.trait().testRepair(user, world, stack, instance.level(), getAppliedProperties(user, world, stack), amount);
+            instance.trait().testRepair(user, world, stack, instance.level(), properties, amount);
         }));
     }
 
     public void callOnRepair(Level world, Player user, int amount, ItemStack stack) {
+        ToolProperties properties = getAppliedProperties(user, world, stack);
         TraitHelper.getTrait(stack).forEach(((instance) -> {
-            instance.trait().onRepair(user, world, stack, instance.level(), getAppliedProperties(user, world, stack), amount);
+            instance.trait().onRepair(user, world, stack, instance.level(), properties, amount);
         }));
     }
 }
