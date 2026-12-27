@@ -36,7 +36,7 @@ public class ToolProperties {
         if (!getCategory().has(prop)) {
             return null;
         }
-        return (T) values.get(prop);
+        return (T) values.get(prop.asToolProperty());
     }
 
     @SuppressWarnings("unchecked")
@@ -44,7 +44,7 @@ public class ToolProperties {
         if (!getCategory().has(prop)) {
             return prop.identity();
         }
-        return (T) values.get(prop);
+        return (T) values.get(prop.asToolProperty());
     }
 
     @SuppressWarnings("unchecked")
@@ -52,7 +52,7 @@ public class ToolProperties {
         if (!getCategory().has(prop)) {
             return 0.0F;
         }
-        return prop.scalarValue((T) values.get(prop));
+        return prop.scalarValue((T) values.get(prop.asToolProperty()));
     }
 
     @SuppressWarnings("unchecked")
