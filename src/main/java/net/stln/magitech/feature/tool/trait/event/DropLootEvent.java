@@ -12,6 +12,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.stln.magitech.Magitech;
 import net.stln.magitech.content.item.tool.toolitem.SynthesisedToolItem;
+import net.stln.magitech.feature.tool.property.ToolProperties;
 import net.stln.magitech.feature.tool.trait.TraitHelper;
 import net.stln.magitech.feature.tool.trait.TraitInstance;
 import net.stln.magitech.helper.ComponentHelper;
@@ -37,9 +38,11 @@ public class DropLootEvent {
         if (tool.getItem() instanceof SynthesisedToolItem partToolItem && !ComponentHelper.isBroken(tool)) {
 
             List<TraitInstance> instances = TraitHelper.getTrait(tool);
+            if (instances.isEmpty()) return;
+            ToolProperties properties = partToolItem.getAppliedProperties(player, player.level(), tool);
 
             instances.forEach(instance -> {
-                instance.trait().onBlockLooting(player, player.level(), tool, instance.level(), partToolItem.getAppliedProperties(player, player.level(), tool), event.getState(), event.getPos(), drops);
+                instance.trait().onBlockLooting(player, player.level(), tool, instance.level(), properties, event.getState(), event.getPos(), drops);
             });
         }
     }
@@ -60,9 +63,11 @@ public class DropLootEvent {
         if (tool.getItem() instanceof SynthesisedToolItem partToolItem && !ComponentHelper.isBroken(tool)) {
 
             List<TraitInstance> instances = TraitHelper.getTrait(tool);
+            if (instances.isEmpty()) return;
+            ToolProperties properties = partToolItem.getAppliedProperties(player, player.level(), tool);
 
             instances.forEach(instance -> {
-                instance.trait().onEntityLooting(player, player.level(), tool, instance.level(), partToolItem.getAppliedProperties(player, player.level(), tool), drops);
+                instance.trait().onEntityLooting(player, player.level(), tool, instance.level(), properties, drops);
             });
         }
     }

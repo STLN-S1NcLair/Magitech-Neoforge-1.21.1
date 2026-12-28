@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.stln.magitech.content.item.tool.toolitem.SynthesisedToolItem;
+import net.stln.magitech.feature.tool.property.ToolProperties;
 import net.stln.magitech.feature.tool.trait.TraitHelper;
 
 public class BreakBlockPayLoadHandler {
@@ -27,10 +28,11 @@ public class BreakBlockPayLoadHandler {
             Item item = player.getItemInHand(InteractionHand.MAIN_HAND).getItem();
             BlockPos pos = payload.pos();
             BlockPos initialPos = payload.initialPos();
-            if (item instanceof SynthesisedToolItem) {
+            if (item instanceof SynthesisedToolItem partToolItem) {
+                ToolProperties properties = partToolItem.getAppliedProperties(player, player.level(), stack);
                 TraitHelper.getTrait(stack).forEach((instance) -> {
                     if (payload.callBreakBlock()) {
-                        instance.trait().onBreakBlock(player1, player1.level(), stack, instance.level(), ((SynthesisedToolItem) stack.getItem()).getAppliedProperties(player1, player1.level(), stack), player1.level().getBlockState(pos), pos, 1, pos.equals(initialPos));
+                        instance.trait().onBreakBlock(player1, player1.level(), stack, instance.level(), properties, player1.level().getBlockState(pos), pos, 1, pos.equals(initialPos));
                     }
                 });
             }

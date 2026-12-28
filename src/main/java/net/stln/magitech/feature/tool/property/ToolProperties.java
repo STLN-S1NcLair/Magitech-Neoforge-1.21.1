@@ -24,7 +24,7 @@ public class ToolProperties {
     }
 
     public <T> ToolProperties set(ToolPropertyLike<T> prop, T value) {
-        if (!getCategory().getKeys().stream().anyMatch(propertyLike ->  prop.asToolProperty() == propertyLike.asToolProperty())) {
+        if (!getCategory().has(prop)) {
             throw new IllegalArgumentException("this ToolGroup does not have such property!");
         }
         values.put(prop.asToolProperty(), value);
@@ -33,26 +33,26 @@ public class ToolProperties {
 
     @SuppressWarnings("unchecked")
     public <T> T get(ToolPropertyLike<T> prop) {
-        if (!getCategory().getProps().contains(prop)) {
+        if (!getCategory().has(prop)) {
             return null;
         }
-        return (T) values.get(prop);
+        return (T) values.get(prop.asToolProperty());
     }
 
     @SuppressWarnings("unchecked")
     public <T> T getOrId(CalculableToolProperty<T> prop) {
-        if (!getCategory().getProps().contains(prop)) {
+        if (!getCategory().has(prop)) {
             return prop.identity();
         }
-        return (T) values.get(prop);
+        return (T) values.get(prop.asToolProperty());
     }
 
     @SuppressWarnings("unchecked")
     public <T> float getScalar(CalculableToolProperty<T> prop) {
-        if (!getCategory().getProps().contains(prop)) {
+        if (!getCategory().has(prop)) {
             return 0.0F;
         }
-        return prop.scalarValue((T) values.get(prop));
+        return prop.scalarValue((T) values.get(prop.asToolProperty()));
     }
 
     @SuppressWarnings("unchecked")
