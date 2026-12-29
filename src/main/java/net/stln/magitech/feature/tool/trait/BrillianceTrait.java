@@ -1,6 +1,8 @@
 package net.stln.magitech.feature.tool.trait;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -13,12 +15,32 @@ import net.stln.magitech.feature.tool.property.ToolPropertyCategory;
 import net.stln.magitech.feature.tool.property.modifier.RationalToolPropertyModifier;
 import net.stln.magitech.feature.tool.property.modifier.ToolPropertyModifier;
 import net.stln.magitech.helper.EffectHelper;
+import net.stln.magitech.helper.ComponentHelper;
 import org.joml.Vector3f;
 
 import java.awt.*;
 import java.util.List;
 
 public class BrillianceTrait extends Trait {
+
+    private static final int NIGHT_VISION_DURATION = 240;
+    private static final int NIGHT_VISION_REFRESH_THRESHOLD = 220;
+
+    @Override
+    public void handTick(Player player, Level level, ItemStack stack, int traitLevel, ToolProperties properties, boolean isHost) {
+        super.handTick(player, level, stack, traitLevel, properties, isHost);
+        if (level.isClientSide || !isHost || ComponentHelper.isBroken(stack)
+                || level.getMaxLocalRawBrightness(player.blockPosition()) > 3) {
+            return;
+        }
+
+        MobEffectInstance current = player.getEffect(MobEffects.NIGHT_VISION);
+        if (current == null || (current.getAmplifier() == 0 && current.isAmbient()
+                && !current.isVisible() && !current.showIcon()
+                && current.getDuration() <= NIGHT_VISION_REFRESH_THRESHOLD)) {
+            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, NIGHT_VISION_DURATION, 0, true, false, false));
+        }
+    }
 
     @Override
     public List<ToolPropertyModifier> modifyProperty(Player player, Level level, ItemStack stack, int traitLevel, ToolProperties properties) {

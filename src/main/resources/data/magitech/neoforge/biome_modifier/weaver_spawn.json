@@ -1,13 +1,3 @@
 {
-  "type": "neoforge:add_spawns",
-  "spawners": [
-    {
-      "type": "magitech:weaver",
-      "minCount": 1,
-      "maxCount": 1,
-      "weight": 15
-    }
-  ],
-  "biomes": "#minecraft:is_overworld",
-  "category": "monster"
+  "type": "magitech:weaver_spawn"
 }

@@ -97,6 +97,7 @@ public class Magitech {
         // Generation
         LootFunctionInit.registerFunctions(modEventBus);
         WorldGenInit.registerFeatures(modEventBus);
+        WorldGenInit.BIOME_MODIFIER_SERIALIZERS.register(modEventBus);
         TreeGrowerInit.registerTrunkPlacerTypes(modEventBus);
 
         // Effect

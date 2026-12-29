@@ -1,5 +1,6 @@
 package net.stln.magitech.worldgen;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -48,6 +49,9 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class WorldGenInit {
+    public static final DeferredRegister<MapCodec<? extends BiomeModifier>> BIOME_MODIFIER_SERIALIZERS = DeferredRegister.create(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, Magitech.MOD_ID);
+    public static final Supplier<MapCodec<WeaverSpawnBiomeModifier>> WEAVER_SPAWN_MODIFIER = BIOME_MODIFIER_SERIALIZERS.register("weaver_spawn", () -> WeaverSpawnBiomeModifier.CODEC);
+
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Magitech.MOD_ID);
 
     public static final Supplier<Feature<NoneFeatureConfiguration>> REDSTONE_CRYSTAL_SURFACE_FEATURE =

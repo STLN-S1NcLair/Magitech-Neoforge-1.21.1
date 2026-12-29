@@ -5,7 +5,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.LevelStem;
 import net.stln.magitech.Magitech;
 import net.stln.magitech.feature.tool.property.ToolProperties;
 import net.stln.magitech.feature.tool.property.ToolPropertyCategory;
@@ -33,7 +32,7 @@ public class LavaforgedTrait extends Trait {
 
     @Override
     public boolean effectEnabled(Player player, Level level, ItemStack stack, int traitLevel, ToolProperties properties) {
-        return player.position().y < 0 || player.level().dimension().equals(LevelStem.NETHER);
+        return player.position().y < 0 || level.dimension().equals(Level.NETHER);
     }
 
     @Override

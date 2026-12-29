@@ -25,7 +25,7 @@ public class TemperatureDifferenceTrait extends Trait {
         RationalToolPropertyModifier mod2 = new RationalToolPropertyModifier(ToolPropertyCategory.HANDLING, mul);
         list.add(mod1);
         list.add(mod2);
-        long time = level.getDayTime();
+        long time = Math.floorMod(level.getDayTime(), 24000L);
         if (time < 13000 || time > 23000) {
             mod2.setEnabled(false);
         } else {
