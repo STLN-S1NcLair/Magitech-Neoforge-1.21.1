@@ -21,6 +21,8 @@ public class DataAttachmentInit {
 
     public static final Supplier<AttachmentType<ChargeData>> SPELL_CHARGE = DATA_ATTACHMENT_TYPES.register("spell_charge", () -> AttachmentType.builder(ChargeData::empty).serialize(ChargeData.CODEC).sync(ChargeData.STREAM_CODEC).build());
 
+    public static final Supplier<AttachmentType<String>> PALETTE_TEST_SELECTION = DATA_ATTACHMENT_TYPES.register("palette_test_selection", () -> AttachmentType.builder(() -> "").serialize(Codec.STRING).copyOnDeath().build());
+
     public static void registerDataAttachmentTypes(IEventBus bus) {
         Magitech.LOGGER.info("Registering Data Attachment Types for" + Magitech.MOD_ID);
         DATA_ATTACHMENT_TYPES.register(bus);

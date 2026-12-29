@@ -21,6 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.stln.magitech.Magitech;
 import net.stln.magitech.content.block.block_entity.*;
 import net.stln.magitech.content.item.ItemInit;
+import net.stln.magitech.content.item.debug.PaletteTestBlockItem;
 import net.stln.magitech.content.item.tooltip_item.*;
 import net.stln.magitech.content.sound.SoundInit;
 import net.stln.magitech.worldgen.tree.TreeGrowerInit;
@@ -294,6 +295,13 @@ public class BlockInit {
     public static final Supplier<BlockEntityType<CreativeManaSinkBlockEntity>> CREATIVE_MANA_SINK_ENTITY =
             BLOCK_ENITIES.register("creative_mana_sink", () -> BlockEntityType.Builder.of(
                     CreativeManaSinkBlockEntity::new, BlockInit.CREATIVE_MANA_SINK.get()).build(null));
+
+    // Palette test / パレットテスト
+    public static final DeferredBlock<PaletteTestBlock> PALETTE_TEST = BLOCKS.registerBlock("palette_test",
+            PaletteTestBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.4F).noLootTable());
+    public static final DeferredItem<BlockItem> PALETTE_TEST_ITEM = ItemInit.ITEMS.register("palette_test", key -> new PaletteTestBlockItem(PALETTE_TEST.get(), new Item.Properties()));
+    public static final Supplier<BlockEntityType<PaletteTestBlockEntity>> PALETTE_TEST_ENTITY =
+            BLOCK_ENITIES.register("palette_test", () -> BlockEntityType.Builder.of(PaletteTestBlockEntity::new, PALETTE_TEST.get()).build(null));
 
     // 台座
 

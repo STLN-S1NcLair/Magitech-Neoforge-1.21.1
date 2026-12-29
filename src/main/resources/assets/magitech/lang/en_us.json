@@ -1,4 +1,7 @@
 {
+  "block.magitech.palette_test": "Palette Test Block",
+  "message.magitech.palette_test.selected": "Next texture: %s (%s/%s)",
+  "message.magitech.palette_test.empty": "No PNGs in textures/block/palette_test.",
   "curios.identifier.threadbound": "Threadbound",
   "curios.modifiers.threadbound": "When in Threadbound Slot:",
   "item.magitech.glistening_lexicon": "Glistening Lexicon",

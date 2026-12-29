@@ -59,6 +59,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         directionalPoweredHandModeledBlockWithItem(BlockInit.MANA_PUMP.get());
         axisBlockWithItem(BlockInit.CREATIVE_MANA_SOURCE.get(), "creative_mana_source", "creative_connector");
         axisBlockWithItem(BlockInit.CREATIVE_MANA_SINK.get(), "creative_mana_sink", "creative_connector");
+        simpleBlockWithItem(BlockInit.PALETTE_TEST.get(), models().cubeAll("palette_test", ResourceLocation.withDefaultNamespace("block/stone")));
         blockWithItem(BlockInit.FLUORITE_ORE.get());
         blockWithItem(BlockInit.DEEPSLATE_FLUORITE_ORE.get());
         blockWithItem(BlockInit.TOURMALINE_ORE.get());

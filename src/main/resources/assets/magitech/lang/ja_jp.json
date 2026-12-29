@@ -1,4 +1,7 @@
 {
+  "block.magitech.palette_test": "パレットテストブロック",
+  "message.magitech.palette_test.selected": "次のテクスチャ: %s (%s/%s)",
+  "message.magitech.palette_test.empty": "textures/block/palette_test にPNGがありません。",
   "curios.identifier.threadbound": "スレッドバウンド",
   "curios.modifiers.threadbound": "スレッドバウンドスロットに装備したとき:",
   "item.magitech.glistening_lexicon": "きらめく辞典",
